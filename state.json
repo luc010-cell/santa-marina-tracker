@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T23:53:37.146037+00:00",
+  "checked_at": "2026-12-26T23:58:51.885024+00:00",
   "status": "BOOKING_WIDGET_DISCOVERY",
   "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
   "search": {
@@ -4882,6 +4882,7 @@
         }
       ],
       "date_related_controls": [],
+      "calendar_inspection_error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"#search-widget-date-start-input\")\n    - locator resolved to <div data-v-4f8eb193=\"\" class=\"form-control__item\" id=\"search-widget-date-start-input\">↵              Check-in↵    ",
       "result": "BOOKING_WIDGET_INSPECTED"
     }
   ],
