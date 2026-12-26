@@ -1,98 +1,83 @@
-"""Multi-source public-listing monitor for Santa Marina Premium Family.
-This first phase verifies that the exact accommodation is listed by public
-provider pages. It deliberately does NOT infer date-specific availability
-or prices from a listing page.
+"""Santa Marina booking-flow discovery monitor.
+Uses a real browser to inspect public booking widgets. It does not book,
+submit personal data, or infer availability from accommodation listings.
 """
 import json
-import re
-import urllib.request
 from datetime import date, datetime, timezone
-from html import unescape
+from pathlib import Path
+from playwright.sync_api import sync_playwright
 
 PROFILE = {
     "property": "Santa Marina Boutique Camping",
     "accommodation": "Premium Family (4+1)",
-    "arrival_from": "2027-08-09",
-    "arrival_to": "2027-08-12",
-    "fixed_departure": "2027-08-26",
+    "arrival_dates": ["2027-08-09", "2027-08-10", "2027-08-11", "2027-08-12"],
+    "departure": "2027-08-26",
     "minimum_nights": 14,
     "adults": 2,
     "children_ages": [6, 10],
 }
 SOURCES = [
-    {
-        "name": "PiNCAMP / ADAC",
-        "url": "https://www.pincamp.com/campings/santa-marina-boutique-camping",
-        "terms": ["Premium Family (4+1)"],
-    },
-    {
-        "name": "ANWB Camping",
-        "url": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping",
-        "terms": ["Premium Familie (4+1)", "Premium Family (4+1)"],
-    },
-    {
-        "name": "Campsited",
-        "url": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
-        "terms": ["Mobil home Premium Family", "Premium Family"],
-    },
-]
+    {"name": "PiNCAMP / ADAC", "url": "https://www.pincamp.com/campings/santa-marina-boutique-camping",
+     "labels": ["Premium Family (4+1)", "Premium Family"]},
+    {"name": "ANWB Camping", "url": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping",
+     "labels": ["Premium Familie (4+1)", "Premium Family (4+1)"]},
+    {"name": "Campsited", "url": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
+     "labels": ["Mobil home Premium Family", "Premium Family"]},
+}
 
-def candidate_stays():
-    start = date.fromisoformat(PROFILE["arrival_from"])
-    end = date.fromisoformat(PROFILE["arrival_to"])
-    departure = date.fromisoformat(PROFILE["fixed_departure"])
-    result = []
-    for offset in range((end - start).days + 1):
-        arrival = date.fromordinal(start.toordinal() + offset)
-        nights = (departure - arrival).days
-        if nights >= PROFILE["minimum_nights"]:
-            result.append({"arrival": arrival.isoformat(), "departure": departure.isoformat(), "nights": nights})
+def inspect_page(browser, source):
+    page = browser.new_page(locale="nl-NL")
+    result = {"source": source["name"], "url": source["url"]}
+    try:
+        response = page.goto(source["url"], wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(5000)
+        result["http_status"] = response.status if response else None
+        result["final_url"] = page.url
+        result["title"] = page.title()
+        body = page.locator("body").inner_text(timeout=15000)
+        result["accommodation_found"] = any(label.casefold() in body.casefold() for label in source["labels"])
+        result["booking_controls"] = page.locator("button, a, input, select").evaluate_all("""els => els.map(e => ({
+          tag:e.tagName, text:(e.innerText||e.getAttribute('aria-label')||e.value||'').trim().slice(0,100),
+          type:e.getAttribute('type'), name:e.getAttribute('name'), id:e.id,
+          href:e.href||null, placeholder:e.getAttribute('placeholder')
+        })).filter(x => x.text || x.name || x.id || x.href).slice(0,160)""")
+        result["forms"] = page.locator("form").evaluate_all("""els => els.map(f => ({
+          action:f.action, method:f.method,
+          fields:[...f.querySelectorAll('input,select,button')].map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',value:e.value||'',placeholder:e.placeholder||''}))
+        }))""")
+        result["booking_iframes"] = page.locator("iframe").evaluate_all("els => els.map(e => e.src).filter(Boolean)")
+        result["result"] = "BOOKING_WIDGET_INSPECTED" if result["accommodation_found"] else "ACCOMMODATION_LABEL_NOT_FOUND"
+    except Exception as exc:
+        result.update({"result": "SOURCE_ERROR", "error": str(exc)[:300]})
+    finally:
+        page.close()
     return result
 
-def fetch_source(source):
-    request = urllib.request.Request(
-        source["url"],
-        headers={"User-Agent": "Mozilla/5.0 (compatible; SantaMarinaTracker/1.0; public-page-check)"},
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=25) as response:
-            raw = response.read(3_000_000).decode("utf-8", errors="replace")
-            page_text = unescape(re.sub(r"<[^>]+>", " ", raw))
-            page_text = re.sub(r"\\s+", " ", page_text).casefold()
-            matched = [term for term in source["terms"] if term.casefold() in page_text]
-            return {
-                "source": source["name"], "url": source["url"],
-                "http_status": response.status,
-                "premium_family_listed": bool(matched),
-                "matched_label": matched[0] if matched else None,
-                "observation": "LISTED_NOT_AVAILABILITY" if matched else "NOT_FOUND_OR_PAGE_CHANGED",
-                "checked_at": datetime.now(timezone.utc).isoformat(),
-            }
-    except Exception as exc:
-        return {
-            "source": source["name"], "url": source["url"],
-            "premium_family_listed": None, "observation": "SOURCE_ERROR",
-            "error": str(exc)[:240],
-            "checked_at": datetime.now(timezone.utc).isoformat(),
-        }
-
 def main():
-    observations = [fetch_source(source) for source in SOURCES]
-    result = {
+    observations = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        for source in SOURCES:
+            observations.append(inspect_page(browser, source))
+        browser.close()
+    state = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
-        "status": "SOURCE_MONITORING_ONLY",
-        "message": "Public listing pages checked. A listing is not proof of date-specific availability or a live price.",
+        "status": "BOOKING_WIDGET_DISCOVERY",
+        "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
         "search": PROFILE,
-        "candidate_stays": candidate_stays(),
+        "candidate_stays": [
+            {"arrival": arrival, "departure": PROFILE["departure"],
+             "nights": (date.fromisoformat(PROFILE["departure"]) - date.fromisoformat(arrival)).days}
+            for arrival in PROFILE["arrival_dates"]
+        ],
         "observations": observations,
-        "availability": "NOT_CHECKED",
-        "prices": "NOT_CHECKED",
-        "european_market_comparison": "NOT_CHECKED",
+        "availability": "NOT_VERIFIED",
+        "prices": "NOT_VERIFIED",
+        "european_market_comparison": "NOT_VERIFIED",
         "alerts": "NOT_CONFIGURED",
     }
-    with open("state.json", "w", encoding="utf-8") as output:
-        json.dump(result, output, indent=2, ensure_ascii=False)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    Path("state.json").write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(state, indent=2, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()
