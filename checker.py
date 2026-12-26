@@ -23,7 +23,7 @@ SOURCES = [
      "labels": ["Premium Familie (4+1)", "Premium Family (4+1)"]},
     {"name": "Campsited", "url": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
      "labels": ["Mobil home Premium Family", "Premium Family"]},
-}
+]
 
 def inspect_page(browser, source):
     page = browser.new_page(locale="nl-NL")
