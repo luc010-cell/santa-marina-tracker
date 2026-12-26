@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T23:50:16.432731+00:00",
+  "checked_at": "2026-12-26T23:53:37.146037+00:00",
   "status": "BOOKING_WIDGET_DISCOVERY",
   "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
   "search": {
@@ -4674,6 +4674,214 @@
       "booking_iframes": [
         "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html"
       ],
+      "accommodation_cards": [
+        {
+          "button_id": "accommodation-99092-submit-btn",
+          "card_text": "Rental (Mobile home Premium Suite - 20m² - 1 bedroom) SIZE 32 m² BEDROOMS SLEEPS 2 BATHROOMS 1 TERRACE 1 PETS No Included in this mobile-home/chalet Equipped kitchen Air conditioning + more details Insurance available From €45 per night Add dates"
+        },
+        {
+          "button_id": "accommodation-99102-submit-btn",
+          "card_text": "Rental (Premium Glamping tent 2 bedrooms - 24m²) SIZE 34 m² BEDROOMS 2 SLEEPS 5 BATHROOMS 1 TERRACE 1 PETS No Included in this mobile-home/chalet Equipped kitchen Air conditioning + more details Insurance available From €48 per night Add dates"
+        },
+        {
+          "button_id": "accommodation-99093-submit-btn",
+          "card_text": "Rental (Mobile-home Premium Comfort - 34m² - 2 bedrooms) SIZE 59 m² BEDROOMS 2 SLEEPS 6 BATHROOMS 1 TERRACE 1 PETS No Included in this mobile-home/chalet Equipped kitchen Air conditioning + more details Insurance available From €50 per night Add dates"
+        },
+        {
+          "button_id": "accommodation-99103-submit-btn",
+          "card_text": "Rental (Premium Glamping tent with 3 bedrooms - 34m²) SIZE 41 m² BEDROOMS 3 SLEEPS 6 BATHROOMS 1 TERRACE 1 PETS No Included in this mobile-home/chalet Equipped kitchen Air conditioning + more details Insurance available From €56 per night Add dates"
+        },
+        {
+          "button_id": "accommodation-99094-submit-btn",
+          "card_text": "Rental (Mobile-home Prestige families - 34m² - 3 bedrooms) SIZE BEDROOMS 3 SLEEPS 6 BATHROOMS 1 TERRACE 1 PETS No Included in this mobile-home/chalet Air conditioning + more details Insurance available From €65 per night Add dates"
+        },
+        {
+          "button_id": "accommodation-99101-submit-btn",
+          "card_text": "Rental (Mobil home Premium Family - 39m² - 2 bedrooms) SIZE 64 m² BEDROOMS 2 SLEEPS 5 BATHROOMS 1 TERRACE 1 PETS No Included in this mobile-home/chalet Equipped kitchen Air conditioning + more details Insurance available From €65 per night Add dates"
+        },
+        {
+          "button_id": "accommodation-107858-submit-btn",
+          "card_text": "Rental (Mobile home Premium Relax) SIZE 34 m² BEDROOMS 2 SLEEPS 4/6 BATHROOMS 2 TERRACE 1 PETS No Included in this mobile-home/chalet Dishwasher Microwave Air conditioning + more details Insurance available From €75 per night Add dates"
+        },
+        {
+          "button_id": "accommodation-107859-submit-btn",
+          "card_text": "Rental (Mobile home Luxury) SIZE 48 m² BEDROOMS 2 SLEEPS 4/5 BATHROOMS 2 TERRACE 1 PETS No Included in this mobile-home/chalet Dishwasher Microwave Air conditioning + more details Insurance available From €90 per night Add dates"
+        }
+      ],
+      "search_widget_controls": [
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-toggle-close-btn",
+          "type": "button",
+          "text": "",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "FORM",
+          "id": "search-widget-container",
+          "type": "",
+          "text": "YOUR DATES\nCheck-in\nCheck-out\nNUMBER OF GUESTS\n2 Adults\n0 Children\nACCOMMODATION TYPE\nRent on-site\nmobile home, chalet..",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "search-widget-dates-group",
+          "type": "",
+          "text": "YOUR DATES\nCheck-in\nCheck-out",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "search-widget-date-start-input",
+          "type": "",
+          "text": "Check-in",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "search-widget-date-finish-input",
+          "type": "",
+          "text": "Check-out",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "search-widget-guests-group",
+          "type": "",
+          "text": "NUMBER OF GUESTS\n2 Adults\n0 Children",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "search-widget-adults-input",
+          "type": "",
+          "text": "2 Adults",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "search-widget-children-input",
+          "type": "",
+          "text": "0 Children",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-guests-close-btn",
+          "type": "button",
+          "text": "",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-adults-decrement-btn",
+          "type": "button",
+          "text": "",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-adults-increment-btn",
+          "type": "button",
+          "text": "",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-children-decrement-btn",
+          "type": "button",
+          "text": "",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-children-increment-btn",
+          "type": "button",
+          "text": "",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-guests-apply-btn",
+          "type": "button",
+          "text": "Done",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "search-widget-types-group",
+          "type": "",
+          "text": "ACCOMMODATION TYPE\nRent on-site\nmobile home, chalet...\nPitch\nTent, camper-van...",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "search-widget-accommodation-type-input",
+          "type": "radio",
+          "text": "",
+          "value": "accommodation",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "search-widget-pitch-type-input",
+          "type": "radio",
+          "text": "",
+          "value": "pitch",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-submit-btn",
+          "type": "submit",
+          "text": "CHECK AVAILABILITY",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "search-widget-toggle-open-btn",
+          "type": "button",
+          "text": "",
+          "value": "",
+          "placeholder": "",
+          "name": ""
+        }
+      ],
+      "date_related_controls": [],
       "result": "BOOKING_WIDGET_INSPECTED"
     }
   ],
