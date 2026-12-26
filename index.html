@@ -8,20 +8,27 @@ body{margin:0;padding:22px;max-width:760px;margin:auto}header{padding:24px 0 14p
 .status{display:inline-block;background:#fff2d6;color:#805400;padding:6px 10px;border-radius:20px;font-size:.83rem;font-weight:650}
 a.btn{display:inline-block;background:#146b5a;color:white;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:650;margin:6px 6px 0 0}
 small{color:#657579;line-height:1.5}.notice{border-left:4px solid #d39a28;padding:10px 12px;background:#fff9eb;border-radius:6px}
-ul{padding-left:20px}@media(max-width:480px){body{padding:16px}.grid{gap:10px}}
+ul{padding-left:20px}.source{padding:12px 0;border-top:1px solid #e6ecea}.muted{color:#647579}
+@media(max-width:480px){body{padding:16px}.grid{gap:10px}}
 </style></head><body>
-<header><div class="sub">Jouw vakantie • Kroatië • 2027</div><h1>Santa Marina Premium Family Tracker</h1><div class="status">PHOBS-koppeling nog niet aangesloten</div></header>
+<header><div class="sub">Jouw vakantie • Kroatië • 2027</div><h1>Santa Marina Premium Family Tracker</h1><div class="status" id="status">Broncontrole wordt geladen…</div></header>
 <section class="card"><h2>Wat we volgen</h2><div class="grid">
 <div><div class="k">Accommodatie</div><div class="v">Premium Family (4+1)</div></div>
 <div><div class="k">Vertrekdatum</div><div class="v">26 augustus 2027 · vast</div></div>
-<div><div class="k">Vroegste aankomst</div><div class="v">9 augustus 2027</div></div>
-<div><div class="k">Laatste aankomst</div><div class="v">12 augustus 2027</div></div>
-<div><div class="k">Verblijfsduur</div><div class="v">Minimaal 14 nachten</div></div>
+<div><div class="k">Aankomstvenster</div><div class="v">9 t/m 12 augustus 2027</div></div>
+<div><div class="k">Verblijfsduur</div><div class="v">14 t/m 17 nachten</div></div>
 <div><div class="k">Gezelschap</div><div class="v">2 volwassenen + 2 kinderen</div></div>
 <div><div class="k">Leeftijden kinderen</div><div class="v">6 en 10 jaar</div></div>
 <div><div class="k">Controles</div><div class="v">3 keer per dag</div></div>
-</div><p>De tracker onderzoekt vier mogelijke aankomstdatums: 9, 10, 11 en 12 augustus. Vertrek blijft altijd 26 augustus.</p></section>
-<section class="card"><h2>Beschikbaarheid en prijs</h2><p><strong>Status: nog niet live gecontroleerd.</strong></p><p>Er is nog geen geautoriseerde PHOBS-koppeling ingesteld. Daarom toont deze pagina bewust geen beschikbaarheid of actuele prijs totdat de echte gegevensbron werkt.</p><div class="notice">Zodra PHOBS/Santa Marina toegang geeft tot een officiële API of feed, kan de checker de Premium Family-resultaten ophalen en meldingen versturen.</div><a class="btn" href="https://book.santamarina-camping.com/" target="_blank" rel="noopener">Open officiële boekingsomgeving</a></section>
-<section class="card"><h2>Vergelijking Europese markten</h2><p>Doel: dezelfde Premium Family-boeking vergelijken voor de vier aankomstdatums, met vertrek op 26 augustus, voor 2 volwassenen en 2 kinderen.</p><p>Alleen aantoonbare prijsverschillen per land/markt worden getoond. Als PHOBS geen landafhankelijke tarieven aanbiedt, meldt de tracker dat er geen marktverschil is vastgesteld.</p><p><small>Deze vergelijking is nog niet actief: de PHOBS API/feed en de beschikbare markt-/landinstellingen moeten eerst bevestigd worden.</small></p></section>
-<section class="card"><h2>Automatische controles en meldingen</h2><ul><li>Gepland: 08:00, 14:00 en 20:00 UTC (10:00, 16:00 en 22:00 Nederlandse zomertijd).</li><li>Melding bij beschikbaarheid van Premium Family.</li><li>Melding als een andere Europese markt aantoonbaar goedkoper is.</li></ul><p><small>De GitHub Actions-runner kan de checker uitvoeren, maar zonder API-toegang en ingestelde meldingsmethode zijn er nog geen live controles of meldingen.</small></p></section>
-<footer><small>Geen reservering geplaatst. Boeken en betalen gebeurt uitsluitend via de officiële campingomgeving.</small></footer></body></html>
+</div><p>We controleren uitsluitend Premium Family (4+1). De vier mogelijke aankomstdatums zijn 9, 10, 11 en 12 augustus.</p></section>
+<section class="card"><h2>Broncontrole</h2><p id="checked" class="muted">Nog geen controlebestand gevonden.</p><div id="sources">De eerste controle wordt uitgevoerd bij de volgende GitHub Actions-run.</div><p class="notice">Belangrijk: deze eerste fase controleert of de accommodatie op openbare aanbiederspagina’s vermeld staat. Dat bewijst niet dat ze voor jouw data beschikbaar is. Er worden dus geen beschikbaarheid of prijzen verzonnen.</p></section>
+<section class="card"><h2>Beschikbaarheid en prijs</h2><p><strong>Nog niet live vastgesteld.</strong></p><p>De boekingsomgeving en aanbieders gebruiken datumafhankelijke boekingsschermen. Die kunnen we niet betrouwbaar uitlezen met alleen een openbare accommodatielijst. De volgende technische stap is de datumselectie op de aanbiederspagina’s onderzoeken en testen.</p><a class="btn" href="https://book.santamarina-camping.com/" target="_blank" rel="noopener">Officiële boekingsomgeving</a></section>
+<section class="card"><h2>Vergelijkingsbronnen</h2><ul><li><a href="https://www.pincamp.com/campings/santa-marina-boutique-camping">PiNCAMP / ADAC</a></li><li><a href="https://www.anwbcamping.nl/campings/santa-marina-boutique-camping">ANWB Camping</a></li><li><a href="https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping">Campsited</a></li></ul><p>Een marktprijsvergelijking volgt pas wanneer dezelfde accommodatie, dezelfde data en dezelfde bezetting met een controleerbare totaalprijs beschikbaar zijn.</p></section>
+<section class="card"><h2>Automatische controles</h2><p>Gepland: drie keer per dag via GitHub Actions. De dashboardgegevens worden na iedere geslaagde run bijgewerkt.</p><p><small>Er is nog geen e-mail- of pushmelding ingesteld. De tracker plaatst of betaalt nooit een reservering.</small></p></section>
+<script>
+fetch('./state.json?ts='+Date.now()).then(r=>{if(!r.ok)throw Error('Nog geen controlebestand');return r.json()}).then(data=>{
+ document.getElementById('status').textContent='Openbare broncontrole actief';
+ document.getElementById('checked').textContent='Laatst gecontroleerd: '+new Date(data.checked_at).toLocaleString('nl-NL');
+ document.getElementById('sources').innerHTML=(data.observations||[]).map(s=>'<div class="source"><strong>'+s.source+'</strong><br><span class="muted">'+(s.observation==='LISTED_NOT_AVAILABILITY'?'Premium Family gevonden op de pagina':s.observation==='SOURCE_ERROR'?'Bron tijdelijk niet bereikbaar':'Niet gevonden of pagina gewijzigd')+'</span><br><a href="'+s.url+'" target="_blank" rel="noopener">Bekijk aanbieder</a></div>').join('');
+}).catch(()=>{document.getElementById('status').textContent='Wacht op eerste broncontrole';});
+</script></body></html>
