@@ -1,0 +1,4684 @@
+{
+  "checked_at": "2026-12-26T23:50:16.432731+00:00",
+  "status": "BOOKING_WIDGET_DISCOVERY",
+  "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
+  "search": {
+    "property": "Santa Marina Boutique Camping",
+    "accommodation": "Premium Family (4+1)",
+    "arrival_dates": [
+      "2027-08-09",
+      "2027-08-10",
+      "2027-08-11",
+      "2027-08-12"
+    ],
+    "departure": "2027-08-26",
+    "minimum_nights": 14,
+    "adults": 2,
+    "children_ages": [
+      6,
+      10
+    ]
+  },
+  "candidate_stays": [
+    {
+      "arrival": "2027-08-09",
+      "departure": "2027-08-26",
+      "nights": 17
+    },
+    {
+      "arrival": "2027-08-10",
+      "departure": "2027-08-26",
+      "nights": 16
+    },
+    {
+      "arrival": "2027-08-11",
+      "departure": "2027-08-26",
+      "nights": 15
+    },
+    {
+      "arrival": "2027-08-12",
+      "departure": "2027-08-26",
+      "nights": 14
+    }
+  ],
+  "observations": [
+    {
+      "source": "PiNCAMP / ADAC",
+      "url": "https://www.pincamp.com/campings/santa-marina-boutique-camping",
+      "http_status": 200,
+      "final_url": "https://www.pincamp.com/campings/santa-marina-boutique-camping",
+      "title": "Santa Marina Boutique Camping | PiNCAMP by ADAC",
+      "accommodation_found": false,
+      "booking_controls": [
+        {
+          "tag": "A",
+          "text": "Skip to main content",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#main-content",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/",
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "type": "search",
+          "name": null,
+          "id": "search-input",
+          "href": null,
+          "placeholder": "Travel destination, campsite"
+        },
+        {
+          "tag": "A",
+          "text": "Holiday Destinations",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/camping-vacation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Best campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/camping-themes/5-stars",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping topic",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/camping-themes",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "App",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/app",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Open favourites",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Open favourites",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Show previous menu items",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Campsite info",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#campsite-info",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Options & Prices",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#accommodations",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Map",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#map",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Reviews",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#reviews",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Classification",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#classification",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Campcard discount",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#campcard-discount",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Guide",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#guide",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Show more menu items",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "View offers",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Home",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Croatia",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Istria",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/croatia/istria",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Save",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "View offers",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#campsite-classification",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "7.6\nGood\n(\n10 \nRatings\n)",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#campsite-reviews",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Siteplan",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.de/site-plans/site-plan-229615_pVHJUb0kzOTvVYIRsmH4KA.png",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "View 71 photos",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Previous Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-4",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Next Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-1",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Previous Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-0",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Next Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-2",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Previous Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-1",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Next Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-3",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Previous Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-2",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Next Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-4",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Previous Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-3",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Next Image",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-0",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "71",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Favorites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Read full campsite description",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "See all campsite features",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Awards, Recognitions & Discounts",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "See offers",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "See offers",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "13All",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "2Pitches",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "11Rentals",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Select dates",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Show all rental accommodations",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "ADAC Campingführer",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.de/unternehmen/produkte/adac-campingfuehrer",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "info@santamarina-camping.com",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "mailto:info@santamarina-camping.com",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "+385993591669",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "tel:+385993591669",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "To the ADAC route planner",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://maps.adac.de/show?place=45.28772_13.60653_1",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "To the Google route planner",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://maps.google.de/maps?q=45.28772,13.60653",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Rate now",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "http://www.ctoutvert.com/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.iiq-check.de/produkt/iiq-camping",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/terms-conditions",
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "All review ratings\nSuperb: 9+\nVery good: 8-9\nGood: 7-8\nPleasant: 6-7",
+          "type": null,
+          "name": "reviews_rating",
+          "id": "reviews_rating",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "All accommodation types\nPitch / Motorhome\nRental",
+          "type": null,
+          "name": "reviews_accommodation_type",
+          "id": "reviews_accommodation_type",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "All traveler types\nAlone\nCouple\nFamily\nGroup",
+          "type": null,
+          "name": "reviews_guest_type",
+          "id": "reviews_guest_type",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "Most recent\nOldest\nHighest score\nLowest score",
+          "type": null,
+          "name": "reviews_order_by",
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Previous",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "1",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "2",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Next",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Weighting of the service areas",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.adac-camping.de/adac-classification-criterias/?lang=en",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "More.",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.de/unternehmen/produkte/adac-camping-stellplatzfuehrer-app/",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ADAC Campcard Price",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ADAC Campcard Price",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ADAC Campcard Price",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ADAC Campcard Price",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Comparison prices",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Enter your travel dates here.",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#accommodations",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Learn more about the pool and other facilities on this page.",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/santa-marina-boutique-camping#facilities-checklist",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "View prices",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Scroll back to top",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-switzerland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-switzerland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-switzerland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-france",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-france",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-france",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-italy",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-italy",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-italy",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-germany",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-germany",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-germany",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Countries",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-countries",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Feddet Strand Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/feddet-strand-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Park Umag",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camping-park-umag",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Aminess Maravea Camping Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/aminess-maravea-camping-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Aminess Atea Camping Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/aminess-atea-camping-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Arena Grand Kažela Campsite",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camp-arena-kazela",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Amadria Park Camping Trogir",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/amadria-park-camping-trogir",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Zaton Holiday Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/zaton-holiday-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Arena Medulin Campsite",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camp-arena-medulin",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Valkanela",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camping-valkanela",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Lopari Camping Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/autocamp-lopari",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes on Lake Garda",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/lake-garda",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes on the Baltic Sea",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/baltic-sea",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes on Lake Constance",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/lake-constance",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes in Croatia",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes for rent in Europe",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Contact",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/contact",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Manage my campsite",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://business.pincamp.com/my-campsite/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-switzerland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-switzerland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-switzerland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-france",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-france",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-france",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-italy",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-italy",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-italy",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions-germany",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places-germany",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Campsites",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-campsites-germany",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Countries",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-countries",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Regions",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-regions",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All Places",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/archives/all-places",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Feddet Strand Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/feddet-strand-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Park Umag",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camping-park-umag",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Aminess Maravea Camping Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/aminess-maravea-camping-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Aminess Atea Camping Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/aminess-atea-camping-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Arena Grand Kažela Campsite",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camp-arena-kazela",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Amadria Park Camping Trogir",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/amadria-park-camping-trogir",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Zaton Holiday Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/zaton-holiday-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Arena Medulin Campsite",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camp-arena-medulin",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Valkanela",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/camping-valkanela",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Lopari Camping Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/campings/autocamp-lopari",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes on Lake Garda",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/lake-garda",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes on the Baltic Sea",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/baltic-sea",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes on Lake Constance",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/lake-constance",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes in Croatia",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes/croatia",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mobile homes for rent in Europe",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/mobile-homes",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Contact",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.com/contact",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Manage my campsite",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://business.pincamp.com/my-campsite/",
+          "placeholder": null
+        }
+      ],
+      "forms": [
+        {
+          "action": "https://www.pincamp.com/campings/santa-marina-boutique-camping",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_rating",
+              "id": "reviews_rating",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_accommodation_type",
+              "id": "reviews_accommodation_type",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_guest_type",
+              "id": "reviews_guest_type",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_order_by",
+              "id": "",
+              "value": "date-desc",
+              "placeholder": ""
+            }
+          ]
+        }
+      ],
+      "booking_iframes": [
+        "https://web.cmp.usercentrics.eu/cdcs/v/1.1.0/index.html"
+      ],
+      "result": "ACCOMMODATION_LABEL_NOT_FOUND"
+    },
+    {
+      "source": "ANWB Camping",
+      "url": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping",
+      "http_status": 200,
+      "final_url": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping",
+      "title": "Santa Marina Boutique Camping | ANWB Camping",
+      "accommodation_found": false,
+      "booking_controls": [
+        {
+          "tag": "A",
+          "text": "Overslaan naar hoofdinhoud",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#main-content",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/",
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "type": "search",
+          "name": null,
+          "id": "search-input",
+          "href": null,
+          "placeholder": "Bestemming, camping"
+        },
+        {
+          "tag": "A",
+          "text": "Vakantiebestemmingen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/kampeervakantie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Top Campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/thema-kamperen/topcampings",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Thema's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/thema-kamperen",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Inspiratie",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/inspiratie/",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Favorieten openen",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Favorieten openen",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.de/",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Vorige menuopties weergeven",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Informatie",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#campsite-info",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Accommodaties & prijzen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#accommodations",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Kaart",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#map",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Beoordelingen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#reviews",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Classificatie",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#classification",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Kampeerkaart korting",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#campcard-discount",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Gids",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#guide",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Meer menuopties weergeven",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Toon aanbod",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Home",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Kroatië",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Istrië",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/kroatie/istrie",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Opslaan",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Toon aanbod",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#campsite-classification",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "7.6\nGoed\n(\n10 \nRecensies\n)",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#campsite-reviews",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Plattegrond",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.pincamp.de/site-plans/site-plan-229615_pVHJUb0kzOTvVYIRsmH4KA.png",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "71 foto’s bekijken",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Vorige afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-4",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Volgende afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-1",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Vorige afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-0",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Volgende afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-2",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Vorige afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-1",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Volgende afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-3",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Vorige afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-2",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Volgende afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-4",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Vorige afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-3",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Volgende afbeelding",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#carousel-slide-santa-marina-boutique-camping-0",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "71",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Favorieten",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Lees de volledige beschrijving van de camping",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bekijk alle campingvoorzieningen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Awards, erkenningen & kortingen",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Toon aanbod",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Toon aanbod",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "13Alle",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "2Staanplaatsen",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "11Accommodaties",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Selecteer je reisdata",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Alle huuraccommodaties weergeven",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "info@santamarina-camping.com",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "mailto:info@santamarina-camping.com",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "+385993591669",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "tel:+385993591669",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Naar de ANWB routeplanner",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwb.nl/verkeer/routeplanner?displayType=instructions&area2=EU&name2=Santa+Marina+12%2C+52465+Tar-Vabriga&lat2=45.28772&lon2=13.60653&transportMode1=car",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Naar de Google routeplanner",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://maps.google.de/maps?q=45.28772,13.60653",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Nu beoordelen",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "http://www.ctoutvert.com/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.iiq-check.de/produkt/iiq-camping",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/informatie/voorwaarden",
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "Alle beoordelingen\nFantastisch: 9+\nErg goed: 8-9\nGoed: 7-8\nAangenaam: 6-7",
+          "type": null,
+          "name": "reviews_rating",
+          "id": "reviews_rating",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "Alle accommodatietypes\nStaanplaatsen / Camper\nMietunterkünfte",
+          "type": null,
+          "name": "reviews_accommodation_type",
+          "id": "reviews_accommodation_type",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "Alle reizigertypes\nAleen\nPaar\nGezin\nGroep",
+          "type": null,
+          "name": "reviews_guest_type",
+          "id": "reviews_guest_type",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "SELECT",
+          "text": "Nieuwste\nOudste\nHoogste beoordeling\nLaagste beoordeling",
+          "type": null,
+          "name": "reviews_order_by",
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Vorige",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "1",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "2",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Volgende",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "ANWB classificatiemodel",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/inspiratie/advies/voor-beginners/hoe-werkt-de-campinginspectie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Meer",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwb.nl/kamperen/anwb-kampeerkaart-cke",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ANWB Kampeerkaart CKE Prijs",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ANWB Kampeerkaart CKE Prijs",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ANWB Kampeerkaart CKE Prijs",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "ANWB Kampeerkaart CKE Prijs",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Vergelijkende prijzen",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Voer hier je reisgegevens in.",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#accommodations",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Details over het zwembad en andere voorzieningen vind je op deze pagina.",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping#facilities-checklist",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Bekijk aanbod",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Terug naar boven scrollen",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/thema-kamperen/yelloh-village",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/thema-kamperen/scr",
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "type": "email",
+          "name": "newsletter-form",
+          "id": "newsletter-form",
+          "href": null,
+          "placeholder": " "
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Verzenden",
+          "type": "submit",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-nederland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-nederland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-nederland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-frankrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-frankrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-frankrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-italie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-italie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-italie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-oostenrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-oostenrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-oostenrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle landen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-landen",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle vakantieregio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/kampeervakantie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Esterel Caravaning",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/esterel-caravaning",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping De Leistert",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camping-de-leistert",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Vakantiepark De Twee Bruggen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/vakantiepark-de-twee-bruggen",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Sandaya Le Ranolien",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camping-le-ranolien",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Village Pino Mare",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camping-pino-mare",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Amadria Park Camping Trogir",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/amadria-park-camping-trogir",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Zaton Holiday Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/zaton-holiday-resort",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Arena Medulin Campiste",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camp-arena-medulin",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Valkanela",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camping-valkanela",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Lopari Camping Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/autocamp-lopari",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Stacaravan Gardameer",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/stacaravan/gardameer",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Stacaravan aan de Oostzee",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/stacaravan/oostzee",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Stacaravan aan het Bodenmeer",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/stacaravan/bodenmeer",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Stacaravan in Kroatië",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/stacaravan/kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle stacaravans in Europa",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/stacaravan",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Over ANWB Camping en PiNCAMP",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/informatie/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Werken bij PiNCAMP",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/informatie/werken-bij/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Hoe werkt de campinginspectie?",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/inspiratie/advies/voor-beginners/hoe-werkt-de-campinginspectie/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Klantenservice",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/informatie/klantenservice/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Veelgestelde vragen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/informatie/veelgestelde-vragen/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Mijn camping beheren",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsite.pincamp.com/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-nederland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-nederland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-nederland",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-frankrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-frankrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-frankrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-italie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-italie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-italie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-kroatie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios-oostenrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen-oostenrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle campings",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-campings-oostenrijk",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle landen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-landen",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle regio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-regios",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle vakantieregio's",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/kampeervakantie",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Alle plaatsen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/archives/alle-plaatsen",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Esterel Caravaning",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/esterel-caravaning",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping De Leistert",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camping-de-leistert",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Vakantiepark De Twee Bruggen",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/vakantiepark-de-twee-bruggen",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Sandaya Le Ranolien",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camping-le-ranolien",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Camping Village Pino Mare",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/camping-pino-mare",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Amadria Park Camping Trogir",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/amadria-park-camping-trogir",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Zaton Holiday Resort",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.anwbcamping.nl/campings/zaton-holiday-resort",
+          "placeholder": null
+        }
+      ],
+      "forms": [
+        {
+          "action": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_rating",
+              "id": "reviews_rating",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_accommodation_type",
+              "id": "reviews_accommodation_type",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_guest_type",
+              "id": "reviews_guest_type",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "SELECT",
+              "type": "select-one",
+              "name": "reviews_order_by",
+              "id": "",
+              "value": "date-desc",
+              "placeholder": ""
+            }
+          ]
+        },
+        {
+          "action": "https://www.anwbcamping.nl/campings/santa-marina-boutique-camping",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "INPUT",
+              "type": "email",
+              "name": "newsletter-form",
+              "id": "newsletter-form",
+              "value": "",
+              "placeholder": " "
+            },
+            {
+              "tag": "BUTTON",
+              "type": "submit",
+              "name": "",
+              "id": "",
+              "value": "",
+              "placeholder": ""
+            }
+          ]
+        }
+      ],
+      "booking_iframes": [
+        "https://web.cmp.usercentrics.eu/cdcs/v/1.1.0/index.html"
+      ],
+      "result": "ACCOMMODATION_LABEL_NOT_FOUND"
+    },
+    {
+      "source": "Campsited",
+      "url": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
+      "http_status": 200,
+      "final_url": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
+      "title": "Book Your Stay at Santa Marina Boutique Camping Today | Campsited",
+      "accommodation_found": true,
+      "booking_controls": [
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "header-logo",
+          "href": "https://www.campsited.com/en/",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "main-menu-close-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Sign up for deals",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/sign-up-2/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Sign Up",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/sign-up-2/",
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "type": "email",
+          "name": "signup_email",
+          "id": "",
+          "href": null,
+          "placeholder": "Your email address"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Sign up",
+          "type": "submit",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Holiday extras",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Cancellation Insurance",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsite-cancellation-insurance/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Campervan Hire",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsited-campervan-hire/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Activities",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://campsited.tripadmit.com/?language=en",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Car Hire",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/car-hire/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Ferry Travel",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/ferry-travel/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Who are we?",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "About us",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/about-us/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Blog",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/blog/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "FAQs",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/frequently-asked-questions/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "My booking",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/reservation/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Favourites",
+          "type": null,
+          "name": null,
+          "id": "wish-list-btn",
+          "href": "https://www.campsited.com/en/wish-list",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Language",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Deutsch",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/de/campingplatze-kroatien/gespanschaft-istrien/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "English",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Italiano",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/it/campeggi-croazia/regione-istriana/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Français",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/fr/campings-croatie/comitat-d-istrie/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Nederlands",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/nl/campings-kroatie/istarska-zupanija/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Español",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/es/campings-croacia/istarska-zupanija/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Currency",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Euro",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Sterling",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "US Dollar",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "wish-list-mobile-btn",
+          "href": "https://www.campsited.com/en/wish-list",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "help-centre-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Language",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Deutsch",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/de/campingplatze-kroatien/gespanschaft-istrien/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "English",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Italiano",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/it/campeggi-croazia/regione-istriana/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Français",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/fr/campings-croatie/comitat-d-istrie/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Nederlands",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/nl/campings-kroatie/istarska-zupanija/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Español",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/es/campings-croacia/istarska-zupanija/santa-marina-boutique-camping?accommodationType=accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Currency",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Euro",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Sterling",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "US Dollar",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "main-menu-toggle-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Campsited",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Campsites in Croatia",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Campsites in Istria County",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/campsites-istria-county/",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "VIEW ON THE MAP",
+          "type": "button",
+          "name": null,
+          "id": "roadmap-map-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "wish-list-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Photos",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#photos",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Accommodation",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Reviews",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#reviews",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Information, services and facilities",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#information",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Location",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#location",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": null,
+          "name": null,
+          "id": "availability-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Read more",
+          "type": "button",
+          "name": null,
+          "id": "description-open-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-toggle-close-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-guests-close-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-adults-decrement-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-adults-increment-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-children-decrement-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-children-increment-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Done",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-guests-apply-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "accommodation",
+          "type": "radio",
+          "name": null,
+          "id": "search-widget-accommodation-type-input",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "pitch",
+          "type": "radio",
+          "name": null,
+          "id": "search-widget-pitch-type-input",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "CHECK AVAILABILITY",
+          "type": null,
+          "name": null,
+          "id": "search-widget-submit-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "search-widget-toggle-open-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#photos",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Reviews",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#reviews",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#information",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#location",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Photos",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#photos",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Accommodation",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Reviews",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#reviews",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "__BVID__50__BV_toggle_",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Information, services and facilities",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#information",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Location",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#location",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "List view",
+          "type": null,
+          "name": null,
+          "id": "accommodations-views-list-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&view=list",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Grid view",
+          "type": null,
+          "name": null,
+          "id": "accommodations-views-grid-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&view=grid",
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "on",
+          "type": "checkbox",
+          "name": null,
+          "id": "accommodations-filters-wifi-checkbox",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "on",
+          "type": "checkbox",
+          "name": null,
+          "id": "accommodations-filters-tv-checkbox",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "on",
+          "type": "checkbox",
+          "name": null,
+          "id": "accommodations-filters-aircon-checkbox",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "on",
+          "type": "checkbox",
+          "name": null,
+          "id": "accommodations-filters-pets_allowed-checkbox",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Sort by",
+          "type": "button",
+          "name": null,
+          "id": "details-sort__BV_toggle_",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Price (Low to high)",
+          "type": null,
+          "name": null,
+          "id": "accommodations-sort-price_low_to_high-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&sortBy=price_low_to_high",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Price (High to low)",
+          "type": null,
+          "name": null,
+          "id": "accommodations-sort-price_high_to_low-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&sortBy=price_high_to_low",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "List view",
+          "type": null,
+          "name": null,
+          "id": "accommodations-footer-views-list-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&view=list",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Grid view",
+          "type": null,
+          "name": null,
+          "id": "accommodations-footer-views-grid-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&view=grid",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Sort by",
+          "type": "button",
+          "name": null,
+          "id": "details-sort__BV_toggle_",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Price (Low to high)",
+          "type": null,
+          "name": null,
+          "id": "accommodations-mobile-sort-price_low_to_high-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&sortBy=price_low_to_high",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Price (High to low)",
+          "type": null,
+          "name": null,
+          "id": "accommodations-mobile-sort-price_high_to_low-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/santa-marina-boutique-camping?accommodationType=accommodation&sortBy=price_high_to_low",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99092-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99092-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99092-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99092-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99102-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99102-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99102-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99102-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99093-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99093-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99093-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99093-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99103-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99103-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99103-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99103-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99094-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99094-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99094-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99094-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99101-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99101-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99101-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-99101-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107858-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107858-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107858-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107858-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107859-images-prev",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107859-images-next",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Details",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107859-images-details-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Insurance available",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Add dates",
+          "type": "button",
+          "name": null,
+          "id": "accommodation-107859-submit-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#accommodation",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Clear Selected",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "General information",
+          "type": null,
+          "name": null,
+          "id": "details-item-general_info-toggle-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Booking terms",
+          "type": null,
+          "name": null,
+          "id": "terms-toggle-btn",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping#",
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Pools",
+          "type": null,
+          "name": null,
+          "id": "details-item-pools-toggle-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Facilities and amenities",
+          "type": null,
+          "name": null,
+          "id": "details-item-facilities_amenities-toggle-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "expanded map to view",
+          "type": "button",
+          "name": null,
+          "id": "location-roadmap-map-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "expanded map to view",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "€35",
+          "type": "button",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "BUTTON",
+          "text": "3D map",
+          "type": "button",
+          "name": null,
+          "id": "location-satellite-map-btn",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Residence Punta Spin",
+          "type": null,
+          "name": null,
+          "id": "details-nearby-3282",
+          "href": "https://www.campsited.com/en/campsites-italy/friuli-venezia-giulia/residence-punta-spin",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Maistra Camping Polari",
+          "type": null,
+          "name": null,
+          "id": "details-nearby-3736",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/maistra-camping-polari",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Maistra Camping Porto Sole",
+          "type": null,
+          "name": null,
+          "id": "details-nearby-3737",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/maistra-camping-porto-sole",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Maistra Camping Valkanela",
+          "type": null,
+          "name": null,
+          "id": "details-nearby-3738",
+          "href": "https://www.campsited.com/en/campsites-croatia/istria-county/maistra-camping-valkanela",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Work From Anywhere",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/open-air-work-from-anywhere-employer-programme/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Customer terms",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/brief-overview-of-our-main-terms/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Privacy policy",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/privacy-policy/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "About us",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/about-us/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Site-map",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/sitemap/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "All articles",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/all-articles",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "info@campsited.com",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "mailto:info@campsited.com",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "footer-logo",
+          "href": "https://www.campsited.com/en/",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "footer-facebook-btn",
+          "href": "https://www.facebook.com/campsited",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "footer-twitter-btn",
+          "href": "https://twitter.com/campsited",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "footer-instagram-btn",
+          "href": "https://www.instagram.com/campsited",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "footer-youtube-btn",
+          "href": "https://www.youtube.com/channel/UCaMUIetRD5EAQ37_aJCPMTQ",
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "",
+          "type": null,
+          "name": null,
+          "id": "footer-linkedin-btn",
+          "href": "https://www.linkedin.com/company/campsited/",
+          "placeholder": null
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "type": "email",
+          "name": "signup_email",
+          "id": "",
+          "href": null,
+          "placeholder": "Your email address"
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Sign up",
+          "type": "submit",
+          "name": null,
+          "id": "",
+          "href": null,
+          "placeholder": null
+        },
+        {
+          "tag": "A",
+          "text": "Visit our help center",
+          "type": null,
+          "name": null,
+          "id": "",
+          "href": "https://www.campsited.com/en/campsited-customer-support/",
+          "placeholder": null
+        }
+      ],
+      "forms": [
+        {
+          "action": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "INPUT",
+              "type": "email",
+              "name": "signup_email",
+              "id": "",
+              "value": "",
+              "placeholder": "Your email address"
+            },
+            {
+              "tag": "BUTTON",
+              "type": "submit",
+              "name": "",
+              "id": "",
+              "value": "",
+              "placeholder": ""
+            }
+          ]
+        },
+        {
+          "action": "https://www.campsited.com/widgets/search/url",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "BUTTON",
+              "type": "button",
+              "name": "",
+              "id": "search-widget-guests-close-btn",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "BUTTON",
+              "type": "button",
+              "name": "",
+              "id": "search-widget-adults-decrement-btn",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "BUTTON",
+              "type": "button",
+              "name": "",
+              "id": "search-widget-adults-increment-btn",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "BUTTON",
+              "type": "button",
+              "name": "",
+              "id": "search-widget-children-decrement-btn",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "BUTTON",
+              "type": "button",
+              "name": "",
+              "id": "search-widget-children-increment-btn",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "BUTTON",
+              "type": "button",
+              "name": "",
+              "id": "search-widget-guests-apply-btn",
+              "value": "",
+              "placeholder": ""
+            },
+            {
+              "tag": "INPUT",
+              "type": "radio",
+              "name": "",
+              "id": "search-widget-accommodation-type-input",
+              "value": "accommodation",
+              "placeholder": ""
+            },
+            {
+              "tag": "INPUT",
+              "type": "radio",
+              "name": "",
+              "id": "search-widget-pitch-type-input",
+              "value": "pitch",
+              "placeholder": ""
+            },
+            {
+              "tag": "BUTTON",
+              "type": "submit",
+              "name": "",
+              "id": "search-widget-submit-btn",
+              "value": "",
+              "placeholder": ""
+            }
+          ]
+        },
+        {
+          "action": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "INPUT",
+              "type": "checkbox",
+              "name": "",
+              "id": "accommodations-filters-wifi-checkbox",
+              "value": "on",
+              "placeholder": ""
+            },
+            {
+              "tag": "INPUT",
+              "type": "checkbox",
+              "name": "",
+              "id": "accommodations-filters-tv-checkbox",
+              "value": "on",
+              "placeholder": ""
+            },
+            {
+              "tag": "INPUT",
+              "type": "checkbox",
+              "name": "",
+              "id": "accommodations-filters-aircon-checkbox",
+              "value": "on",
+              "placeholder": ""
+            },
+            {
+              "tag": "INPUT",
+              "type": "checkbox",
+              "name": "",
+              "id": "accommodations-filters-pets_allowed-checkbox",
+              "value": "on",
+              "placeholder": ""
+            },
+            {
+              "tag": "BUTTON",
+              "type": "button",
+              "name": "",
+              "id": "details-sort__BV_toggle_",
+              "value": "",
+              "placeholder": ""
+            }
+          ]
+        },
+        {
+          "action": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
+          "method": "get",
+          "fields": [
+            {
+              "tag": "INPUT",
+              "type": "email",
+              "name": "signup_email",
+              "id": "",
+              "value": "",
+              "placeholder": "Your email address"
+            },
+            {
+              "tag": "BUTTON",
+              "type": "submit",
+              "name": "",
+              "id": "",
+              "value": "",
+              "placeholder": ""
+            }
+          ]
+        }
+      ],
+      "booking_iframes": [
+        "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html"
+      ],
+      "result": "BOOKING_WIDGET_INSPECTED"
+    }
+  ],
+  "availability": "NOT_VERIFIED",
+  "prices": "NOT_VERIFIED",
+  "european_market_comparison": "NOT_VERIFIED",
+  "alerts": "NOT_CONFIGURED"
+}
