@@ -6,18 +6,18 @@
 - Vertrek vast op 26 augustus 2027
 - Minimaal 14 nachten
 - 2 volwassenen en kinderen van 6 en 10 jaar
-- Europese marktvergelijking alleen voor echte, door PHOBS ondersteunde markt-/landverschillen
+- Drie controles per dag
 
-De checker berekent de mogelijke verblijven en meldt expliciet NOT_CONNECTED zolang er geen geautoriseerde PHOBS/Santa Marina API of feed is ingesteld. Er worden geen prijzen of beschikbaarheidsresultaten verzonnen.
+## Werking huidige versie
+De checker bezoekt openbare accommodatiepagina's van PiNCAMP/ADAC, ANWB Camping en Campsited en controleert of Premium Family nog op de pagina vermeld staat. De uitkomst wordt opgeslagen in state.json en door het dashboard getoond.
 
-## Automatische workflow
-GitHub Actions is gepland op 08:00, 14:00 en 20:00 UTC. Dat is in Nederlandse zomertijd 10:00, 16:00 en 22:00 en in wintertijd 09:00, 15:00 en 21:00.
+**Belangrijke beperking:** een vermelding van de accommodatie is geen bewijs van beschikbaarheid voor de opgegeven reisdata. De huidige versie haalt nog geen live beschikbaarheid of totaalprijzen op en verstuurt nog geen meldingen. Dit wordt pas geactiveerd als de datumgestuurde boekingsresultaten betrouwbaar en toegestaan uitleesbaar blijken.
 
-## Nodig voor live gebruik
-1. Santa Marina/PHOBS verstrekt de officiële API/feed, documentatie en autorisatie.
-2. De API-respons en ondersteunde markt-/landparameters worden bevestigd.
-3. De checker wordt daarna gekoppeld aan echte Premium Family-beschikbaarheid en totaalprijzen.
-4. Een meldingskanaal en ontvanger worden ingesteld.
+## Workflow
+GitHub Actions draait drie keer per dag: 08:00, 14:00 en 20:00 UTC. Dit is in Nederlandse zomertijd 10:00, 16:00 en 22:00.
+
+## Volgende technische stap
+Onderzoeken of de datumselectie en totaalprijs van de drie aanbieders via hun openbare boekingsflow betrouwbaar te benaderen zijn. Alleen identieke Premium Family (4+1)-boekingen met dezelfde data en bezetting worden vergeleken.
 
 ## Veiligheid
-Er staat geen PHOBS sessiecode of persoonlijke boekingslink in deze repository. Deel die nooit in openbare code. De tracker plaatst of betaalt geen reserveringen.
+Geen persoonlijke PHOBS sessiecodes of boekingslinks in de repository. De tracker plaatst of betaalt geen reserveringen.
