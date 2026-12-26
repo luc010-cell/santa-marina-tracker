@@ -66,6 +66,29 @@ def inspect_page(browser, source):
               tag:e.tagName, id:e.id||'', type:e.type||'', text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),
               placeholder:e.getAttribute('placeholder')||'', aria:e.getAttribute('aria-label')||''
             })).filter(x => /date|arrival|departure|check.?in|check.?out|calendar/i.test([x.id,x.text,x.placeholder,x.aria].join(' '))).slice(0,80)""")
+            # Open the date picker and inspect its rendered calendar. Do not
+            # submit a search until the calendar's date-selection behavior is known.
+            try:
+                page.locator("#search-widget-date-start-input").click(timeout=5000)
+                page.wait_for_timeout(800)
+                result["calendar_after_checkin_click"] = {
+                    "visible_text": page.locator("body").inner_text()[-7000:],
+                    "visible_controls": page.locator("button, [role='button'], input").evaluate_all("""els => els.filter(e => {
+                      const r=e.getBoundingClientRect(), s=getComputedStyle(e);
+                      return r.width>0 && r.height>0 && s.visibility!=='hidden' && s.display!=='none';
+                    }).map(e => ({
+                      tag:e.tagName, id:e.id||'', role:e.getAttribute('role')||'',
+                      text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),
+                      aria:e.getAttribute('aria-label')||'', title:e.getAttribute('title')||'',
+                      disabled:!!e.disabled, value:e.value||''
+                    })).slice(-160)"""),
+                    "calendar_markup": page.locator("body").evaluate("""e => {
+                      const nodes=[...e.querySelectorAll('[role=grid], [role=gridcell], [class*=calendar], [class*=datepicker], [class*=DatePicker]')];
+                      return nodes.slice(-30).map(n=>({tag:n.tagName,role:n.getAttribute('role'),cls:String(n.className).slice(0,160),text:(n.innerText||'').trim().slice(0,1200)}));
+                    }""")
+                }
+            except Exception as exc:
+                result["calendar_inspection_error"] = str(exc)[:250]
         result["result"] = "BOOKING_WIDGET_INSPECTED" if result["accommodation_found"] else "ACCOMMODATION_LABEL_NOT_FOUND"
     except Exception as exc:
         result.update({"result": "SOURCE_ERROR", "error": str(exc)[:300]})
