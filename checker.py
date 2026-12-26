@@ -46,6 +46,26 @@ def inspect_page(browser, source):
           fields:[...f.querySelectorAll('input,select,button')].map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',value:e.value||'',placeholder:e.placeholder||''}))
         }))""")
         result["booking_iframes"] = page.locator("iframe").evaluate_all("els => els.map(e => e.src).filter(Boolean)")
+        # Capture the text belonging to each Campsited accommodation card so
+        # the Premium Family product can be matched to its own booking control.
+        if source["name"] == "Campsited":
+            result["accommodation_cards"] = page.locator('[id^="accommodation-"][id$="-submit-btn"]').evaluate_all("""buttons => buttons.map(button => {
+              let node = button;
+              let candidates = [];
+              for (let i=0; i<7 && node; i++, node=node.parentElement) {
+                const text = (node.innerText || '').trim().replace(/\\s+/g, ' ');
+                if (text.length > 30) candidates.push(text.slice(0, 1800));
+              }
+              return {button_id: button.id, card_text: candidates.sort((a,b)=>a.length-b.length)[0] || ''};
+            })""")
+            result["search_widget_controls"] = page.locator('[id^="search-widget-"]').evaluate_all("""els => els.map(e => ({
+              tag:e.tagName, id:e.id, type:e.type||'', text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,120),
+              value:e.value||'', placeholder:e.getAttribute('placeholder')||'', name:e.name||''
+            }))""")
+            result["date_related_controls"] = page.locator('button, input, [role="button"]').evaluate_all("""els => els.map(e => ({
+              tag:e.tagName, id:e.id||'', type:e.type||'', text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),
+              placeholder:e.getAttribute('placeholder')||'', aria:e.getAttribute('aria-label')||''
+            })).filter(x => /date|arrival|departure|check.?in|check.?out|calendar/i.test([x.id,x.text,x.placeholder,x.aria].join(' '))).slice(0,80)""")
         result["result"] = "BOOKING_WIDGET_INSPECTED" if result["accommodation_found"] else "ACCOMMODATION_LABEL_NOT_FOUND"
     except Exception as exc:
         result.update({"result": "SOURCE_ERROR", "error": str(exc)[:300]})
