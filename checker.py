@@ -69,8 +69,13 @@ def inspect_page(browser, source):
             # Open the date picker and inspect its rendered calendar. Do not
             # submit a search until the calendar's date-selection behavior is known.
             try:
-                page.locator("#search-widget-date-start-input").click(timeout=5000)
-                page.wait_for_timeout(800)
+                start_picker = page.locator("#search-widget-date-start-input")
+                # The date field is a Vue-styled DIV; a normal Playwright click
+                # can time out when the widget's transparent overlay intercepts it.
+                # Dispatch the native click on the actual field, then allow Vue
+                # to render the calendar before inspecting it.
+                start_picker.evaluate("(el) => el.click()")
+                page.wait_for_timeout(1800)
                 result["calendar_after_checkin_click"] = {
                     "visible_text": page.locator("body").inner_text()[-7000:],
                     "visible_controls": page.locator("button, [role='button'], input").evaluate_all("""els => els.filter(e => {
