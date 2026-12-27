@@ -29,6 +29,10 @@ SOURCES = [
      "labels": ["Premium Family", "4+1"]},
     {"name": "Official Santa Marina reservation form", "url": "https://www.santamarina-camping.com/booking-request",
      "labels": ["Premium Family", "Premium Family (4+1)"]},
+    {"name": "VacanceSelect", "url": "https://www.vacanceselect.com/nl/camping/kroatie/istrie/boutique-santa-marina",
+     "labels": ["Premium Family"]},
+    {"name": "Allcamps", "url": "https://www.allcamps.nl/camping/kroatie/istrie/camping-santa-marina-boutique",
+     "labels": ["Premium Family"]},
 ]
 
 def inspect_page(browser, source, arrival_date=None):
