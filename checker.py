@@ -25,9 +25,13 @@ SOURCES = [
      "labels": ["Mobil home Premium Family", "Premium Family"]},
 ]
 
-def inspect_page(browser, source):
+def inspect_page(browser, source, arrival_date=None):
+    arrival_date = arrival_date or PROFILE["arrival_dates"][0]
+    arrival_day = date.fromisoformat(arrival_date).day
+    expected_start = date.fromisoformat(arrival_date).strftime("%d/%m/%y")
+    expected_finish = date.fromisoformat(PROFILE["departure"]).strftime("%d/%m/%y")
     page = browser.new_page(locale="nl-NL")
-    result = {"source": source["name"], "url": source["url"]}
+    result = {"source": source["name"], "url": source["url"], "arrival_date": arrival_date}
     network_probe = []
     def record_response(response):
         try:
@@ -159,7 +163,7 @@ def inspect_page(browser, source):
                         page.wait_for_timeout(120)
                     result["calendar_after_navigation"] = page.locator(".daterangepicker").inner_text(timeout=5000)[:2500]
                     import re
-                    page.locator(".daterangepicker .drp-calendar.left td").filter(has_text=re.compile(r"^\s*9\s*$")).first.evaluate("(el) => el.click()")
+                    page.locator(".daterangepicker .drp-calendar.left td").filter(has_text=re.compile(rf"^\s*{arrival_day}\s*$")).first.evaluate("(el) => el.click()")
                     page.wait_for_timeout(250)
                     page.locator(".daterangepicker .drp-calendar.left td:not(.off):not(.disabled)").filter(has_text=re.compile(r"^\s*26\s*$")).first.evaluate("(el) => el.click()")
                     page.wait_for_timeout(800)
@@ -285,10 +289,22 @@ def inspect_page(browser, source):
                     result["age_values_after_fill"] = age_values
                     date_fields = page.locator("#search-widget-date-start-input, #search-widget-date-finish-input").evaluate_all("els => els.map(e => (e.innerText||e.value||'').trim())")
                     result["date_fields_before_search"] = date_fields
-                    if len(date_fields) == 2 and date_fields[0] == "09/08/27" and date_fields[1] == "26/08/27" and age_values[:2] == ["6", "10"]:
+                    if len(date_fields) == 2 and date_fields[0] == expected_start and date_fields[1] == expected_finish and age_values[:2] == ["6", "10"]:
                         page.locator("#search-widget-submit-btn").evaluate("(el) => el.click()")
                         page.wait_for_timeout(5000)
-                        result["availability_search_result"] = {"url": page.url, "body_text": page.locator("body").inner_text()[:10000]}
+                        result["availability_search_result"] = {"url": page.url, "body_text": page.locator("body").inner_text()[:12000]}
+                        result["matching_accommodation_cards"] = page.locator('[id^="accommodation-"][id$="-submit-btn"]').evaluate_all("""buttons => buttons.map(button => {
+                          let node = button, candidates = [];
+                          for (let i=0; i<7 && node; i++, node=node.parentElement) {
+                            const text = (node.innerText || '').trim().replace(/\s+/g, ' ');
+                            if (text.length > 30) candidates.push(text.slice(0, 1800));
+                          }
+                          return {button_id:button.id, card_text:candidates.sort((a,b)=>a.length-b.length)[0] || ''};
+                        })""")
+                        target_cards = [card for card in result["matching_accommodation_cards"] if "premium family" in card["card_text"].casefold() and "glamping" not in card["card_text"].casefold()]
+                        result["target_accommodation_result"] = {"target_label":"Mobil home Premium Family", "found_in_search_results":bool(target_cards), "cards":target_cards}
+                    else:
+                        result["availability_search_result"] = {"skipped":"Search guard: dates or ages did not match profile", "date_fields":date_fields, "age_values":age_values}
                 except Exception as guest_exc:
                     result["guest_age_probe_error"] = str(guest_exc)[:250]
             except Exception as exc:
@@ -305,7 +321,11 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         for source in SOURCES:
-            observations.append(inspect_page(browser, source))
+            if source["name"] == "Campsited":
+                for arrival in PROFILE["arrival_dates"]:
+                    observations.append(inspect_page(browser, source, arrival))
+            else:
+                observations.append(inspect_page(browser, source, PROFILE["arrival_dates"][0]))
         browser.close()
     state = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
