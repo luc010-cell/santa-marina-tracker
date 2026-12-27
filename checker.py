@@ -264,12 +264,18 @@ def inspect_page(browser, source):
                             })
                             match = next((item for item in option_data if item["text"] == wanted_age), None)
                             if match:
-                                page.locator(f"#{listbox_id} #{match['id']}").evaluate("(el) => el.click()")
-
-                                page.wait_for_timeout(300)
+                                option = page.locator(f"#{listbox_id} #{match['id']}")
+                                # vue-select handles selection on mousedown, not a plain click.
+                                option.dispatch_event("mousedown")
+                                page.wait_for_timeout(500)
                                 age_selection.append(wanted_age)
                             else:
                                 age_selection.append("OPTION_NOT_FOUND")
+                    # Apply the guest selector so the widget commits both selected child ages.
+                    apply_guests = page.locator("#search-widget-guests-apply-btn")
+                    if apply_guests.count():
+                        apply_guests.evaluate("(el) => el.click()")
+                        page.wait_for_timeout(500)
                     result["guest_age_probe"] = {
                       "widget_text": page.locator("body").inner_text()[:2500],
                       "guest_controls": page.locator('[id*="child"], [name*="child"], input, select').evaluate_all("""els => els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({tag:e.tagName,id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',text:(e.innerText||'').trim().slice(0,80),placeholder:e.placeholder||''})).slice(0,100)""")
