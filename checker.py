@@ -247,13 +247,21 @@ def inspect_page(browser, source):
                             else:
                                 control.evaluate("(el) => el.click()")
                             page.wait_for_timeout(900)
-                            options = page.locator(".vs__dropdown-option:visible")
+                            # vue-select may append its listbox to document.body.
+                            listbox_probe = page.evaluate("""() => [...document.querySelectorAll('.vs__dropdown-menu,[role="listbox"]')].map(el => ({
+                              id:el.id || '', visible:!!(el.offsetWidth || el.offsetHeight || el.getClientRects().length),
+                              text:(el.innerText || '').trim().slice(0,1200),
+                              html:el.outerHTML.slice(0,2500)
+                            }))""")
+                            options = page.locator(".vs__dropdown-option")
                             option_texts = options.all_inner_texts()
                             result.setdefault("age_dropdown_options", []).append(option_texts[:40])
+                            result.setdefault("age_listbox_probe", []).append(listbox_probe)
                             result.setdefault("age_dropdown_state", []).append({
                                 "toggle_found": bool(toggle.count()),
                                 "input_parent_html": age_inputs.nth(idx).evaluate("(el) => el.parentElement?.parentElement?.outerHTML || ''"),
                                 "visible_dropdowns": page.locator(".vs__dropdown-menu:visible").count(),
+                                "all_dropdowns": page.locator(".vs__dropdown-menu").count(),
                                 "active_selects": page.locator(".vs--open").count()
                             })
                             matching = options.filter(has_text=re.compile(r"^\\s*" + wanted_age + r"\\s*$"))
