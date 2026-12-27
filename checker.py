@@ -113,11 +113,36 @@ def inspect_page(browser, source, arrival_date=None):
                     nxt.first.click()
                     page.wait_for_timeout(180)
                     month_steps.append(page.locator('body').inner_text()[-1800:])
+                selection_probe = {'attempted': False}
+                try:
+                    days = page.locator('button[name="day"]')
+                    if days.count() >= 61:
+                        days.nth(11).click()  # 12 August 2027
+                        page.wait_for_timeout(250)
+                        page.locator('button[name="day"]').nth(25).click()  # 26 August 2027
+                        page.wait_for_timeout(250)
+                        inc = page.get_by_role('button', name='Increase')
+                        if inc.count() >= 2:
+                            inc.nth(1).click()
+                            page.wait_for_timeout(100)
+                            page.get_by_role('button', name='Increase').nth(1).click()
+                            page.wait_for_timeout(250)
+                        selection_probe['attempted'] = True
+                        selection_probe['visible_status'] = page.locator('body').inner_text()[-1800:]
+                        apply = page.get_by_role('button', name='Apply')
+                        if apply.count():
+                            apply.click()
+                            page.wait_for_timeout(1800)
+                            selection_probe['applied'] = True
+                            selection_probe['post_apply_excerpt'] = page.locator('body').inner_text()[-5000:]
+                except Exception as selection_error:
+                    selection_probe['error'] = str(selection_error)[:300]
                 calendar_before=page.locator('body').inner_text()[-4500:]
                 result["date_picker_probe"] = {
                   "click":clicked,
                   "month_steps":len(month_steps),
                   "calendar_before_selection":calendar_before,
+                  "selection_probe":selection_probe,
                   "visible_fields":page.locator('input,select,button,[role=combobox]').evaluate_all("""els=>els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({tag:e.tagName,text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',placeholder:e.placeholder||'',aria:e.getAttribute('aria-label')||''})).slice(-100)"""),
                   "body_excerpt":page.locator('body').inner_text()[-7000:]
                 }
