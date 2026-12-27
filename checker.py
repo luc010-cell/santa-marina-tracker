@@ -123,17 +123,30 @@ def inspect_page(browser, source):
                         page.wait_for_timeout(250)
                     age_inputs = page.locator('input[placeholder="Age"]')
                     age_selection = []
+                    result["age_control_markup"] = []
                     for idx, wanted_age in enumerate(["6", "10"]):
                         if age_inputs.count() > idx:
-                            age_inputs.nth(idx).evaluate("(el) => el.click()")
-                            page.wait_for_timeout(400)
-                            options = page.locator(".vs__dropdown-option")
+                            control = page.locator(f"#search-widget-children-ages-input-{idx}")
+                            result["age_control_markup"].append(control.evaluate("(el) => el.outerHTML"))
+                            toggle = control.locator(".vs__dropdown-toggle")
+                            if toggle.count():
+                                toggle.evaluate("(el) => el.click()")
+                            else:
+                                control.evaluate("(el) => el.click()")
+                            page.wait_for_timeout(900)
+                            options = page.locator(".vs__dropdown-option:visible")
                             option_texts = options.all_inner_texts()
-                            result.setdefault("age_dropdown_options", []).append(option_texts[:30])
-                            matching = options.filter(has_text=re.compile(r"^\s*" + wanted_age + r"\s*$"))
+                            result.setdefault("age_dropdown_options", []).append(option_texts[:40])
+                            result.setdefault("age_dropdown_state", []).append({
+                                "toggle_found": bool(toggle.count()),
+                                "input_parent_html": age_inputs.nth(idx).evaluate("(el) => el.parentElement?.parentElement?.outerHTML || ''"),
+                                "visible_dropdowns": page.locator(".vs__dropdown-menu:visible").count(),
+                                "active_selects": page.locator(".vs--open").count()
+                            })
+                            matching = options.filter(has_text=re.compile(r"^\\s*" + wanted_age + r"\\s*$"))
                             if matching.count():
-                                matching.first.click()
-                                page.wait_for_timeout(250)
+                                matching.first.evaluate("(el) => el.click()")
+                                page.wait_for_timeout(300)
                                 age_selection.append(wanted_age)
                             else:
                                 age_selection.append("OPTION_NOT_FOUND")
