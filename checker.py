@@ -294,12 +294,17 @@ def inspect_page(browser, source, arrival_date=None):
                         page.wait_for_timeout(5000)
                         result["availability_search_result"] = {"url": page.url, "body_text": page.locator("body").inner_text()[:12000]}
                         result["matching_accommodation_cards"] = page.locator('[id^="accommodation-"][id$="-submit-btn"]').evaluate_all("""buttons => buttons.map(button => {
-                          let node = button, candidates = [];
-                          for (let i=0; i<7 && node; i++, node=node.parentElement) {
+                          let node = button, ancestors = [];
+                          for (let i=0; i<10 && node; i++, node=node.parentElement) {
                             const text = (node.innerText || '').trim().replace(/\s+/g, ' ');
-                            if (text.length > 30) candidates.push(text.slice(0, 1800));
+                            ancestors.push({
+                              level:i, tag:node.tagName, id:node.id||'',
+                              className:typeof node.className==='string'?node.className.slice(0,240):'',
+                              text:text.slice(0,2600),
+                              headings:[...node.querySelectorAll('h1,h2,h3,h4,[class*=title],[class*=name]')].map(e=>(e.innerText||'').trim()).filter(Boolean).slice(0,12)
+                            });
                           }
-                          return {button_id:button.id, card_text:candidates.sort((a,b)=>a.length-b.length)[0] || ''};
+                          return {button_id:button.id, ancestors};
                         })""")
                         target_cards = [card for card in result["matching_accommodation_cards"] if "premium family" in card["card_text"].casefold() and "glamping" not in card["card_text"].casefold()]
                         result["target_accommodation_result"] = {"target_label":"Mobil home Premium Family", "found_in_search_results":bool(target_cards), "cards":target_cards}
