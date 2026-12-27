@@ -88,9 +88,16 @@ def inspect_page(browser, source):
                       disabled:!!e.disabled, value:e.value||''
                     })).slice(-160)"""),
                     "calendar_markup": page.locator("body").evaluate("""e => {
-                      const nodes=[...e.querySelectorAll('[role=grid], [role=gridcell], [class*=calendar], [class*=datepicker], [class*=DatePicker]')];
-                      return nodes.slice(-30).map(n=>({tag:n.tagName,role:n.getAttribute('role'),cls:String(n.className).slice(0,160),text:(n.innerText||'').trim().slice(0,1200)}));
-                    }""")
+                      const nodes=[...e.querySelectorAll('.daterangepicker, .drp-calendar, .calendar-table, .daterangepicker .prev, .daterangepicker .next')];
+                      return nodes.slice(0,20).map(n=>({tag:n.tagName,cls:String(n.className).slice(0,160),text:(n.innerText||'').trim().slice(0,1200),html:n.outerHTML.slice(0,5000)}));
+                    }"""),
+                    "calendar_day_cells": page.locator(".daterangepicker td").evaluate_all("""els => els.map(e=>({
+                      text:(e.innerText||'').trim(),cls:String(e.className),title:e.getAttribute('data-title'),
+                      aria:e.getAttribute('aria-label'),html:e.outerHTML.slice(0,500)
+                    })).slice(0,100)"""),
+                    "calendar_nav": page.locator(".daterangepicker .prev, .daterangepicker .next").evaluate_all("""els => els.map(e=>({
+                      cls:String(e.className),text:(e.innerText||'').trim(),html:e.outerHTML.slice(0,1000)
+                    }))""")
                 }
             except Exception as exc:
                 result["calendar_inspection_error"] = str(exc)[:250]
