@@ -141,13 +141,20 @@ def inspect_page(browser, source, arrival_date=None):
                         }
                         fresh = page.locator('button[name="day"]')
                         fresh_info = fresh.evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className}))")
-                        aug26 = next((x['i'] for x in fresh_info[:31] if x['text']=='26' and 'rdp-day_available' in x['cls']), None)
+                        # Departure dates can carry the "blocked" arrival class while
+                        # still being selectable as the end of a stay. Only honor the
+                        # actual disabled attribute here, then verify the resulting range.
+                        aug26 = next((x['i'] for x in fresh_info[:31] if x['text']=='26' and not x['disabled']), None)
                         if aug26 is not None:
                             fresh.nth(aug26).click()
                             page.wait_for_timeout(500)
                             selection_probe['departure_clicked'] = True
+                            selection_probe['after_departure_click'] = {
+                              'calendar_text':page.locator('body').inner_text()[-1500:],
+                              'day_states':page.locator('button[name="day"]').evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className})).filter(x=>['9','10','11','12','25','26'].includes(x.text))")
+                            }
                         else:
-                            selection_probe['date_error'] = 'Aug 26 is not marked available after arrival selection'
+                            selection_probe['date_error'] = 'Aug 26 day button is disabled after selecting arrival'
                     else:
                         selection_probe['date_error'] = f'Aug {arrival_day} is not marked available in PiNCAMP calendar'
                     # Set child count to two, then select ages through the native
