@@ -12,14 +12,36 @@
 <li><a href="https://www.allcamps.nl/camping/kroatie/istrie/camping-santa-marina-boutique" target="_blank" rel="noopener">Allcamps</a></li></ul><p>PiNCAMP en ANWB lijken dezelfde campinginventaris te tonen; hun resultaten tellen we daarom niet automatisch als onafhankelijke prijsaanbiedingen. LuxCamp wordt apart onderzocht, maar standaarddatums en prijzen tellen pas mee na controle van jouw exacte reisdata en bezetting. PiNCAMP heeft een eigen Premium Family-datumselector; DirectBooking.ro wordt getest op een datum-, gasten- en kamertypeformulier.</p></section>
 <section class="card"><h2>Automatische controles</h2><p>Drie keer per dag via GitHub Actions: 10:00, 16:00 en 22:00 Nederlandse zomertijd.</p><p><small>Prijsalerts en meldingen worden pas aangezet nadat live prijsgegevens betrouwbaar beschikbaar zijn en een meldingskanaal is ingesteld.</small></p></section>
 <script>
-fetch('./state.json?ts='+Date.now()).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
-document.getElementById('status').textContent=d.availability==='UNAVAILABLE_FOR_ALL_CANDIDATE_DATES'?'Alle onderzochte verblijven volgeboekt':d.availability==='PARTIALLY_UNAVAILABLE'?'Een deel van de aankomstdagen is volgeboekt':'Beschikbaarheid nog niet volledig bevestigd';if(d.availability!=='NOT_VERIFIED')document.getElementById('status').classList.add('red');
-document.getElementById('checked').textContent='Laatst gecontroleerd: '+new Date(d.checked_at).toLocaleString('nl-NL');
-document.getElementById('availability').textContent=d.availability==='UNAVAILABLE_FOR_ALL_CANDIDATE_DATES'?'PiNCAMP bevestigt dat alle onderzochte aankomstdagen volgeboekt zijn.':d.availability==='PARTIALLY_UNAVAILABLE'?'PiNCAMP bevestigt dat minstens één onderzochte aankomstdag volgeboekt is. Andere dagen kunnen nog niet worden bevestigd.':'Nog niet geverifieerd voor de opgegeven reisdata.';
-const camps=(d.observations||[]).filter(s=>s.source==='PiNCAMP / ADAC'&&s.arrival_date);
-document.getElementById('dateResults').innerHTML=camps.length?'<h3>Premium Family per aankomstdatum</h3>'+camps.map(s=>{const status=s.target_stay_status||'NOT_VERIFIED';const text=status==='FULLY_BOOKED_FOR_SELECTED_DATES'?'Deze exacte verblijfsperiode is volledig volgeboekt.':status==='PRICE_OR_BOOKING_OPTION_VISIBLE_REQUIRES_CARD_MATCH'?'Er verschijnt een boekingsoptie; prijs en kaart moeten nog worden gecontroleerd.':status==='ARRIVAL_DATE_NOT_AVAILABLE_IN_CALENDAR'?'Deze aankomstdatum is niet selecteerbaar in de PiNCAMP-kalender.':'Nog niet bevestigd door de boekingscontrole.';return '<div class="source"><strong>'+new Date(s.arrival_date+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})+'</strong> · vertrek 26 augustus<br><span class="muted">'+text+'</span></div>'}).join(''):'<p class="muted">Nog geen datumresultaten beschikbaar.</p>';
-const markets=d.european_market_probe;
-document.getElementById('marketResults').innerHTML=markets?'<p class="muted">'+markets.markets_tested+' land-/taalvarianten getest. Alleen identieke Premium Family-aanbiedingen tellen mee.</p>'+markets.results.map(m=>'<div class="source"><strong>'+m.language+' ('+m.locale.toUpperCase()+')</strong><br><span class="muted">'+(m.error?'Controlefout':!m.locale_confirmed?'Geen afzonderlijke landpagina bevestigd':!m.dates_present||!m.guests_present?'Reisgegevens niet behouden':m.target_found?'Premium Family gevonden; prijs nog te verifiëren':'Premium Family niet gevonden in deze zoekresultaten')+'</span></div>').join(''):'<p class="muted">Wacht op de volgende controle.</p>';
-document.getElementById('sources').innerHTML=(d.observations||[]).map(s=>'<div class="source"><strong>'+s.source+'</strong><br><span class="muted">'+(s.result==='BOOKING_WIDGET_INSPECTED'?'Accommodatie gevonden; boekingswidgets onderzocht':s.result==='SOURCE_ERROR'?'Bron niet bereikbaar: '+(s.error||'onbekende fout'):'Accommodatienaam niet gevonden')+'</span><br><a href="'+s.url+'" target="_blank" rel="noopener">Open aanbieder</a></div>').join('');
-}).catch(()=>{});
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateNL = v => v ? new Date(v+'T12:00:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}) : '—';
+const statusLabel = s => ({
+ 'BOOKING_WIDGET_INSPECTED':'Website en boekingswidget gevonden; exacte reis nog niet bevestigd',
+ 'SOURCE_ERROR':'Websitecontrole mislukt',
+ 'ACCOMMODATION_LABEL_NOT_FOUND':'Accommodatienaam niet aangetroffen in de opgehaalde pagina',
+ 'FULLY_BOOKED_FOR_SELECTED_DATES':'Deze verblijfsperiode wordt als volgeboekt gemeld',
+ 'ARRIVAL_DATE_NOT_AVAILABLE_IN_CALENDAR':'Aankomstdatum niet selecteerbaar in kalender',
+ 'PRICE_OR_BOOKING_OPTION_VISIBLE_REQUIRES_CARD_MATCH':'Boekingsoptie zichtbaar; kamertype/prijs nog controleren'
+}[s] || s || 'Geen specifieke status teruggegeven');
+function showError(message){ $('status').textContent='Resultaatbestand niet leesbaar'; $('checked').textContent=message; }
+fetch('./state.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
+ const observations=d.observations||[];
+ const pincamp=observations.filter(s=>s.source==='PiNCAMP / ADAC'&&s.arrival_date);
+ const status=$('status');
+ status.textContent=d.availability==='UNAVAILABLE_FOR_ALL_CANDIDATE_DATES'?'Alle gecontroleerde aankomstdagen volgeboekt':d.availability==='PARTIALLY_UNAVAILABLE'?'Niet alle aankomstdagen beschikbaar':d.availability==='NOT_VERIFIED'?'Beschikbaarheid niet bevestigd':'Controle uitgevoerd — beschikbaarheid nog niet bevestigd';
+ status.className='status'+(d.availability==='UNAVAILABLE_FOR_ALL_CANDIDATE_DATES'||d.availability==='PARTIALLY_UNAVAILABLE'?' red':'');
+ $('checked').textContent='Laatste controle: '+(d.checked_at?new Date(d.checked_at).toLocaleString('nl-NL')+' (Nederlandse tijd)':'tijdstip ontbreekt')+' · '+observations.length+' broncontroles geregistreerd.';
+ $('availability').textContent='Beschikbaarheid: '+(d.availability||'NOT_VERIFIED')+'. Prijzen: '+(d.prices||'NOT_VERIFIED')+'. Europese prijsvergelijking: '+(d.european_market_comparison||'NOT_VERIFIED')+'.';
+ $('dateResults').innerHTML=pincamp.length?'<h3>PiNCAMP per aankomstdatum</h3>'+pincamp.map(s=>'<div class="source"><strong>'+esc(dateNL(s.arrival_date))+'</strong><br><span class="muted">'+esc(statusLabel(s.target_stay_status))+'</span></div>').join(''):'<p class="muted">Geen datumuitsplitsing in de laatste controle.</p>';
+ const market=d.european_market_probe;
+ $('marketResults').innerHTML=market?'<p class="muted">'+esc(market.markets_tested)+' land-/taalvarianten onderzocht. Status: '+esc(market.comparison_status||'niet bevestigd')+'. Er is nog geen vergelijkbare prijs voor exact Premium Family, dezelfde data en bezetting vastgesteld.</p>':'<p class="muted">Geen Europese marktcontrole in dit resultaatbestand.</p>';
+ const grouped=new Map();
+ observations.forEach(s=>{const key=s.source||'Onbekende bron'; if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(s)});
+ $('sources').innerHTML='<h3>Resultaten per boekingswebsite</h3>'+[...grouped.entries()].map(([name,items])=>{
+   const s=items[items.length-1], code=s.http_status?'HTTP '+s.http_status:'Geen HTTP-status';
+   const detail=s.error||s.note||statusLabel(s.result);
+   const target=s.target_stay_status?' · '+statusLabel(s.target_stay_status):'';
+   return '<div class="source"><strong>'+esc(name)+'</strong><br><span class="muted">'+esc(code)+' · '+esc(detail)+esc(target)+'</span><br><a href="'+esc(s.url||'#')+'" target="_blank" rel="noopener">Open aanbieder</a></div>';
+ }).join('');
+}).catch(e=>showError('Kon state.json niet laden: '+e.message+'. Vernieuw de pagina over enkele minuten.'));
 </script></body></html>
