@@ -65,6 +65,40 @@ def inspect_page(browser, source):
         }))""")
         result["booking_iframes"] = page.locator("iframe").evaluate_all("els => els.map(e => e.src).filter(Boolean)")
         result["network_probe"] = network_probe[:100]
+        if source["name"] == "Campsited":
+            # Inspect the loaded booking-widget JavaScript for the age selector's
+            # data source and event wiring. Only short source excerpts are stored.
+            result["javascript_probe"] = page.evaluate("""async () => {
+              const urls = [...document.scripts].map(s => s.src).filter(Boolean).slice(0, 40);
+              const patterns = [
+                'search-widget-children-ages', 'children-ages', 'childrenAges',
+                'childAge', 'ageOptions', 'vue-select', 'vs__dropdown',
+                'search-widget-children', 'children_increment'
+              ];
+              const files = [];
+              for (const url of urls) {
+                try {
+                  const response = await fetch(url, {credentials:'same-origin'});
+                  if (!response.ok) {
+                    files.push({url, status:response.status});
+                    continue;
+                  }
+                  const source = await response.text();
+                  const matches = [];
+                  for (const term of patterns) {
+                    let pos = -1, count = 0;
+                    while ((pos = source.toLowerCase().indexOf(term.toLowerCase(), pos + 1)) >= 0 && count < 3) {
+                      matches.push({term, excerpt:source.slice(Math.max(0,pos-350), Math.min(source.length,pos+650))});
+                      count++;
+                    }
+                  }
+                  if (matches.length) files.push({url, status:response.status, length:source.length, matches:matches.slice(0,12)});
+                } catch (error) {
+                  files.push({url, error:String(error).slice(0,180)});
+                }
+              }
+              return {script_urls:urls, files:files.slice(0,20)};
+            }""")
         # Capture the text belonging to each Campsited accommodation card so
         # the Premium Family product can be matched to its own booking control.
         if source["name"] == "Campsited":
