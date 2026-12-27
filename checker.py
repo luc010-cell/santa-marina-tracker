@@ -104,10 +104,20 @@ def inspect_page(browser, source, arrival_date=None):
                   if(!button)return {clicked:false,reason:'date button not found in target card'};
                   button.click(); return {clicked:true,button:(button.innerText||'').trim()};
                 }""")
-                page.wait_for_timeout(1800)
+                page.wait_for_timeout(1200)
+                # The modal initially opens on Dec 2026; advance to Aug 2027.
+                month_steps=[]
+                for _ in range(8):
+                    nxt=page.locator('button[name="next-month"]')
+                    if nxt.count()==0: break
+                    nxt.first.click()
+                    page.wait_for_timeout(180)
+                    month_steps.append(page.locator('body').inner_text()[-1800:])
+                calendar_before=page.locator('body').inner_text()[-4500:]
                 result["date_picker_probe"] = {
                   "click":clicked,
-                  "dialog_text":page.locator('[role=dialog], [aria-modal=true]').evaluate_all("els=>els.map(e=>(e.innerText||'').trim().slice(0,5000))"),
+                  "month_steps":len(month_steps),
+                  "calendar_before_selection":calendar_before,
                   "visible_fields":page.locator('input,select,button,[role=combobox]').evaluate_all("""els=>els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({tag:e.tagName,text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',placeholder:e.placeholder||'',aria:e.getAttribute('aria-label')||''})).slice(-100)"""),
                   "body_excerpt":page.locator('body').inner_text()[-7000:]
                 }
@@ -116,7 +126,7 @@ def inspect_page(browser, source, arrival_date=None):
         if source["name"] == "DirectBooking.ro":
             result["booking_form_probe"] = {
               "visible_fields":page.locator('input,select,button').evaluate_all("""els=>els.map(e=>({tag:e.tagName,text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,120),id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',placeholder:e.placeholder||'',options:e.tagName==='SELECT'?[...e.options].map(o=>({text:o.text,value:o.value})).slice(0,50):[]})).slice(0,150)"""),
-              "body_excerpt":page.locator('body').inner_text().slice(0,9000)
+              "body_excerpt":page.locator('body').inner_text()[:9000]
             }
         if source["name"] == "LuxCamp":
             # Listing-only probe: capture the exact Premium Family card and
