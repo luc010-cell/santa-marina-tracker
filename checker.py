@@ -51,6 +51,8 @@ def inspect_page(browser, source, arrival_date=None):
                 except Exception as body_exc:
                     entry["body_error"] = str(body_exc)[:160]
                 network_probe.append(entry)
+                if len(network_probe) > 60:
+                    del network_probe[:-60]
         except Exception as probe_exc:
             network_probe.append({"probe_error": str(probe_exc)[:160]})
     page.on("response", record_response)
@@ -222,7 +224,7 @@ def inspect_page(browser, source, arrival_date=None):
                             out.push(t.slice(Math.max(0,pos-250),Math.min(t.length,pos+1300)));
                           return out;
                         }""");
-                        selection_probe['post_apply_network_probe'] = network_probe.slice(-30);
+                        selection_probe['post_apply_network_probe'] = network_probe[-12:];
                 except Exception as selection_error:
                     selection_probe['error'] = str(selection_error)[:500]
                 except Exception as selection_error:
@@ -504,6 +506,15 @@ def inspect_page(browser, source, arrival_date=None):
                     result["guest_age_probe_error"] = str(guest_exc)[:250]
             except Exception as exc:
                 result["calendar_inspection_error"] = str(exc)[:250]
+        if source["name"] == "PiNCAMP / ADAC":
+            matches = result.get("date_picker_probe", {}).get("selection_probe", {}).get("post_apply_body_matches", [])
+            target_context = " ".join(matches).casefold()
+            if "these dates are fully booked" in target_context:
+                result["target_stay_status"] = "FULLY_BOOKED_FOR_SELECTED_DATES"
+            elif "show more prices" in target_context and "premium family" in target_context:
+                result["target_stay_status"] = "PRICE_OR_BOOKING_OPTION_VISIBLE_REQUIRES_CARD_MATCH"
+            else:
+                result["target_stay_status"] = "NOT_VERIFIED"
         result["result"] = "BOOKING_WIDGET_INSPECTED" if result["accommodation_found"] else "ACCOMMODATION_LABEL_NOT_FOUND"
     except Exception as exc:
         result.update({"result": "SOURCE_ERROR", "error": str(exc)[:300]})
@@ -590,7 +601,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         for source in SOURCES:
-            if source["name"] == "Campsited":
+            if source["name"] in ("Campsited", "PiNCAMP / ADAC"):
                 for arrival in PROFILE["arrival_dates"]:
                     observations.append(inspect_page(browser, source, arrival))
             else:
