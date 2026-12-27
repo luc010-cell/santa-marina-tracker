@@ -33,7 +33,8 @@ jobs:
           playwright install --with-deps chromium
       - name: Inspect public booking widgets
         env:
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          APPS_SCRIPT_WEBHOOK_URL: ${{ secrets.APPS_SCRIPT_WEBHOOK_URL }}
+          APPS_SCRIPT_SECRET: ${{ secrets.APPS_SCRIPT_SECRET }}
           ALERT_EMAIL: Lucdingen010@gmail.com
         run: python checker.py
       - name: Publish latest observations
