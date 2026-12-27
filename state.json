@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T00:03:56.107207+00:00",
+  "checked_at": "2026-12-27T00:07:06.476694+00:00",
   "status": "BOOKING_WIDGET_DISCOVERY",
   "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
   "search": {
@@ -6065,6 +6065,8 @@
           }
         ]
       },
+      "date_selection_probe_error": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\".daterangepicker .drp-calendar.left .next\")\n    - locator resolved to <th tabindex=\"0\" data-v-aab6e828=\"\" class=\"next available\">…</th>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying cli",
+      "guest_age_probe_error": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"#search-widget-children-increment-btn\")\n    - locator resolved to <button type=\"button\" class=\"btn-increment\" id=\"search-widget-children-increment-btn\">…</button>\n  - attempti",
       "result": "BOOKING_WIDGET_INSPECTED"
     }
   ],
