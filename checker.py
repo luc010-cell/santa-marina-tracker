@@ -616,7 +616,107 @@ def inspect_locale_markets(browser):
     }
 
 
+def verified_alert_facts(state):
+    """Return only exact-target facts explicitly verified by a source."""
+    facts = []
+    for obs in state.get("observations", []):
+        if obs.get("exact_target_card_seen") is not True:
+            continue
+        if obs.get("exact_dates_verified") is not True:
+            continue
+        status = str(obs.get("target_stay_status", "")).upper()
+        if status in ("AVAILABLE_FOR_SELECTED_DATES", "BOOKABLE_FOR_SELECTED_DATES"):
+            facts.append({
+                "kind": "availability",
+                "key": str(obs.get("arrival_date", "")),
+                "label": "Premium Family (4+1) beschikbaar",
+                "arrival": obs.get("arrival_date"),
+                "departure": PROFILE["departure"],
+                "source": obs.get("source"),
+                "url": obs.get("url"),
+            })
+        price = obs.get("target_total_price_eur")
+        if isinstance(price, (int, float)) and price > 0 and obs.get("exact_occupancy_verified") is True:
+            facts.append({
+                "kind": "price",
+                "key": str(obs.get("arrival_date", "")),
+                "price_eur": float(price),
+                "label": "Exacte Premium Family-prijs",
+                "arrival": obs.get("arrival_date"),
+                "departure": PROFILE["departure"],
+                "source": obs.get("source"),
+                "url": obs.get("url"),
+            })
+    return facts
+
+
+def send_resend_alerts(previous, current):
+    """Send only newly verified availability or a lower exact-match EUR total."""
+    import os
+    import urllib.request
+    import urllib.error
+
+    api_key = os.getenv("RESEND_API_KEY")
+    recipient = os.getenv("ALERT_EMAIL", "Lucdingen010@gmail.com")
+    if not api_key:
+        return {"status": "NOT_CONFIGURED", "sent": 0}
+
+    old_facts = verified_alert_facts(previous or {})
+    new_facts = verified_alert_facts(current)
+    old_available = {(x["key"], x["source"]) for x in old_facts if x["kind"] == "availability"}
+    old_prices = {}
+    for item in old_facts:
+        if item["kind"] == "price":
+            old_prices[(item["key"], item["source"])] = item["price_eur"]
+
+    alerts = []
+    for item in new_facts:
+        identity = (item["key"], item["source"])
+        if item["kind"] == "availability" and identity not in old_available:
+            alerts.append(item)
+        elif item["kind"] == "price":
+            old_price = old_prices.get(identity)
+            if old_price is not None and item["price_eur"] < old_price:
+                item["previous_price_eur"] = old_price
+                alerts.append(item)
+
+    if not alerts:
+        return {"status": "CONFIGURED_NO_NEW_VERIFIED_ALERT", "sent": 0}
+
+    lines = ["Er is een relevante wijziging gevonden voor jouw Santa Marina-zoekopdracht.", ""]
+    for item in alerts:
+        lines.append(item["label"])
+        lines.append(f"Verblijf: {item.get('arrival')} t/m {item.get('departure')}")
+        lines.append(f"Bron: {item.get('source')}")
+        if item["kind"] == "price":
+            lines.append(f"Nieuwe totaalprijs: €{item['price_eur']:.2f}")
+            lines.append(f"Eerdere totaalprijs: €{item['previous_price_eur']:.2f}")
+        if item.get("url"):
+            lines.append(f"Bekijk: {item['url']}")
+        lines.append("")
+    payload = {
+        "from": "Santa Marina Tracker <onboarding@resend.dev>",
+        "to": [recipient],
+        "subject": "Santa Marina: nieuwe beschikbaarheid of lagere prijs",
+        "text": "\\n".join(lines),
+    }
+    request = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        return {"status": "SENT", "sent": len(alerts), "resend_id": result.get("id")}
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:500]
+        return {"status": "SEND_ERROR", "sent": 0, "error": detail}
+
+
 def main():
+    previous_state = json.loads(Path("state.json").read_text(encoding="utf-8")) if Path("state.json").exists() else {}
     observations = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -655,6 +755,7 @@ def main():
         "european_market_comparison": "NOT_VERIFIED",
         "alerts": "NOT_CONFIGURED",
     }
+    state["alerts"] = send_resend_alerts(previous_state, state)
     Path("state.json").write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(state, indent=2, ensure_ascii=False))
 
