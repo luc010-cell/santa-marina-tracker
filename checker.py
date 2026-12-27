@@ -247,26 +247,25 @@ def inspect_page(browser, source):
                             else:
                                 control.evaluate("(el) => el.click()")
                             page.wait_for_timeout(900)
-                            # vue-select may append its listbox to document.body.
-                            listbox_probe = page.evaluate("""() => [...document.querySelectorAll('.vs__dropdown-menu,[role="listbox"]')].map(el => ({
-                              id:el.id || '', visible:!!(el.offsetWidth || el.offsetHeight || el.getClientRects().length),
-                              text:(el.innerText || '').trim().slice(0,1200),
-                              html:el.outerHTML.slice(0,2500)
-                            }))""")
-                            options = page.locator(".vs__dropdown-option")
-                            option_texts = options.all_inner_texts()
+                            # Campsited links the custom dropdown through aria-owns.
+                            # Read option textContent (innerText is empty in this headless widget)
+                            # and click the matching Vue option by its generated ID.
+                            listbox_id = toggle.get_attribute("aria-owns") if toggle.count() else None
+                            option_data = page.locator(f"#{listbox_id} [role='option']").evaluate_all(
+                                "els => els.map((el, index) => ({index, text:(el.textContent || '').trim(), id:el.id}))"
+                            ) if listbox_id else []
+                            option_texts = [item["text"] for item in option_data]
                             result.setdefault("age_dropdown_options", []).append(option_texts[:40])
-                            result.setdefault("age_listbox_probe", []).append(listbox_probe)
                             result.setdefault("age_dropdown_state", []).append({
                                 "toggle_found": bool(toggle.count()),
-                                "input_parent_html": age_inputs.nth(idx).evaluate("(el) => el.parentElement?.parentElement?.outerHTML || ''"),
-                                "visible_dropdowns": page.locator(".vs__dropdown-menu:visible").count(),
-                                "all_dropdowns": page.locator(".vs__dropdown-menu").count(),
+                                "listbox_id": listbox_id,
+                                "option_count": len(option_data),
                                 "active_selects": page.locator(".vs--open").count()
                             })
-                            matching = options.filter(has_text=re.compile(r"^\\s*" + wanted_age + r"\\s*$"))
-                            if matching.count():
-                                matching.first.evaluate("(el) => el.click()")
+                            match = next((item for item in option_data if item["text"] == wanted_age), None)
+                            if match:
+                                page.locator(f"#{listbox_id} #{match['id']}").evaluate("(el) => el.click()")
+
                                 page.wait_for_timeout(300)
                                 age_selection.append(wanted_age)
                             else:
