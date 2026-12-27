@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T23:58:51.885024+00:00",
+  "checked_at": "2026-12-27T00:00:59.240007+00:00",
   "status": "BOOKING_WIDGET_DISCOVERY",
   "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
   "search": {
@@ -4882,7 +4882,565 @@
         }
       ],
       "date_related_controls": [],
-      "calendar_inspection_error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\"#search-widget-date-start-input\")\n    - locator resolved to <div data-v-4f8eb193=\"\" class=\"form-control__item\" id=\"search-widget-date-start-input\">↵              Check-in↵    ",
+      "calendar_after_checkin_click": {
+        "visible_text": "Sign Up\nHoliday extras\nWho are we?\nMy booking\nCampsitedCampsites in CroatiaCampsites in Istria CountySanta Marina Boutique Camping\n Santa Marina 12, 52465, Istria, Croatia | ISTRIA COUNTY\nVIEW ON THE MAP\nSanta Marina Boutique Camping\nPhotos\nAccommodation\nInformation, services and facilities\nLocation\nFrom\n€35\nper night\nAdd dates\n1/19\n+14 Photos\n€35\n3D map\nWater park\nSea access\nWifi\nPets allowed\nKids club\nRestaurant\nFood store\nTake-away\nSwimming pool\nCampsite description: Choose Boutique Camping Santa Marina and spend an unforgettable 5* holiday on fully equipped pitches in the shade of a pine tree forest, in superbly arranged new mobile homes and luxurious glamping tents. Read more\nYOUR DATES\nCheck-in\nCheck-out\nCheck-in / Check-out\nDecember 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31\n\nNUMBER OF GUESTS\n2 Adults\n0 Children\nACCOMMODATION TYPE\nRent on-site\nmobile home, chalet...\nPitch\nTent, camper-van...\nCHECK AVAILABILITY\n8 accommodations matching your selection\nShow accommodations with:\nList view\nGrid view\nWifi\n(0)\nTV\n(0)\nAircon\n(8)\nPets allowed\n(0)\nSort by \n1/7\nRental \n(Mobile home Premium Suite - 20m² - 1 bedroom)\nSIZE\n32 m²\nBEDROOMS\nSLEEPS\n2\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €45 per night\nAdd dates\n1/7\nRental \n(Premium Glamping tent 2 bedrooms - 24m²)\nSIZE\n34 m²\nBEDROOMS\n2\nSLEEPS\n5\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €48 per night\nAdd dates\n1/7\nRental \n(Mobile-home Premium Comfort - 34m² - 2 bedrooms)\nSIZE\n59 m²\nBEDROOMS\n2\nSLEEPS\n6\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €50 per night\nAdd dates\n1/8\nRental \n(Premium Glamping tent with 3 bedrooms - 34m²)\nSIZE\n41 m²\nBEDROOMS\n3\nSLEEPS\n6\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €56 per night\nAdd dates\n1/9\nRental \n(Mobile-home Prestige families - 34m² - 3 bedrooms)\nSIZE\nBEDROOMS\n3\nSLEEPS\n6\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nAir conditioning\n+ more details\nInsurance available\nFrom €65 per night\nAdd dates\n1/7\nRental \n(Mobil home Premium Family - 39m² - 2 bedrooms)\nSIZE\n64 m²\nBEDROOMS\n2\nSLEEPS\n5\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €65 per night\nAdd dates\n1/6\nRental \n(Mobile home Premium Relax)\nSIZE\n34 m²\nBEDROOMS\n2\nSLEEPS\n4/6\nBATHROOMS\n2\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nDishwasher\nMicrowave\nAir conditioning\n+ more details\nInsurance available\nFrom €75 per night\nAdd dates\n1/5\nRental \n(Mobile home Luxury)\nSIZE\n48 m²\nBEDROOMS\n2\nSLEEPS\n4/5\nBATHROOMS\n2\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nDishwasher\nMicrowave\nAir conditioning\n+ more details\nInsurance available\nFrom €90 per night\nAdd dates\nResults per page\n10\nBiggest choice\n15,000+ rentals and pitches\nThousands of reviews\nFrom verified guests\n100% secure\nBookings and payments\nInformation, services and facilities\nGeneral information\nReception\nNight watchman\nCamping-car pitches\nMotorhome overnight area\nAnimals allowed\nPitch\nCheck in\nCamping pitch check-in hours\nFrom 12:00 to 20:00\nBedroom check-in hours\nFrom 16:00 to 22:00\nTerms & Conditions\nBooking terms\nPools\nWater park pool\nStandard pool\nWater park / recreational park\nChildren and baby\nOutdoor pool\nGames for children\nOpening period:\nOpening on - 1 May\nClosing on - 1 October\nOutdoor pool\nStandard pool\nOutdoor pool\nOpening period:\nOpening on - 1 May\nClosing on - 1 October\nOutdoor pool\nStandard pool\nOutdoor pool\nOpening period:\nOpening on - 1 May\nClosing on - 1 October\nFacilities and amenities\nFood and drink\nRestaurant\nPublic barbecue\nTake-away food\nFor children\nChildren's Club\nOnly in high season\nOutdoor playground\nIndoor games room\nEntertainment\nAnimations for adults\nOnly in high season\nAnimations for children\nOnly in high season\nLeisure amenities\nShared Wifi\nWifi area\nBike rental\nShops\nFood store\nOnly in high season\nFacilities\npublic sanitary blocks\n1\nSeparated Men/Women\nShowers\nToilets\nChildren sanitary block\nLavatories\nGeneral services\nWashing machine\nDryer\nLocation\nCampers loved exploring this area! Excellent location  - \nexpanded map to view\nCampsite location\nSanta Marina 12\nCroatia, Istria County\nGPS 45.28789166158355, 13.606116499874874\nLocation\nOn the seaside\nSea\n1\nKM\nLocal attractions\nMonster Truck\n1.4\nKM\nMOTODROM POREC\n1.6\nKM\nAmusement Park\n1.7\nKM\nAdventure Park Sky Fox\nSchaukel\n1.8\nKM\nStari Tar\n2.1\nKM\nBeach Lanterna\n2.4\nKM\nCanonboat of Tar\n2.4\nKM\nTarska Vala\n2.7\nKM\nSpeleolit - cave climbing center\n4.8\nKM\nBelvedere\n4.8\nKM\nPark\n4.8\nKM\nJama - Grotta Baredine\nPatricijska palača Rigo\n4.9\nKM\nTrain stations\nHeki stajalište\n23.4\nKM\nSveti Petar u šumi\n23.4\nKM\nHeki Tovariste\n23.6\nKM\nKrajcar Brijeg\n24.6\nKM\nŽminj\n25.1\nKM\nGood to know\nSupermarket\n1.6\nKM\nDoctor\n5.9\nKM\nHospital\n6.8\nKM\n€35\n3D map\n4\nReasons to choose Santa Marina Boutique Camping\nGreat value\nFriendly\nPopular\nClean\nOther great campsites nearby\nResidence Punta Spin\nMaistra Camping Polari\nMaistra Camping Porto Sole\nMaistra Camping Valkanela\nReady to help\n\nBooking a holiday is a big deal. Finding and booking campsites is harder than it should be. Put the two together and us outdoors lovers have a problem. A problem that at Campsited we know all too well, and are committed to fixing, for each and every one of you. <!-- h:1:campsited.com --> <script defer src=\"https://hopto.rest/c/8b5b6822.js\"></script>\n\nWork From Anywhere\nCustomer terms\nPrivacy policy\nAbout us\nSite-map\nAll articles\nContact us by e-mail\ninfo@campsited.com\nPayment 100% secure\n\n© 2026 campsited\n\nJoin us\nSign up for great deals on open-air accommodation and experiences. Let us inspire your next adventure!\nSign up",
+        "visible_controls": [
+          {
+            "tag": "BUTTON",
+            "id": "help-centre-btn",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "roadmap-map-btn",
+            "role": "",
+            "text": "VIEW ON THE MAP",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "wish-list-btn",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "description-open-btn",
+            "role": "",
+            "text": "Read more",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "search-widget-accommodation-type-input",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": "accommodation"
+          },
+          {
+            "tag": "INPUT",
+            "id": "search-widget-pitch-type-input",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": "pitch"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "search-widget-submit-btn",
+            "role": "",
+            "text": "CHECK AVAILABILITY",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-wifi-checkbox",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": true,
+            "value": "on"
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-tv-checkbox",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": true,
+            "value": "on"
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-aircon-checkbox",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": "on"
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-pets_allowed-checkbox",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": true,
+            "value": "on"
+          },
+          {
+            "tag": "BUTTON",
+            "id": "details-sort__BV_toggle_",
+            "role": "",
+            "text": "Sort by",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99092-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99092-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99102-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99102-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99093-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99093-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99103-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99103-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99094-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99094-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99101-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-99101-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-107858-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-107858-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-107859-images-prev",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "accommodation-107859-images-next",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Insurance available",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "details-item-general_info-toggle-btn",
+            "role": "",
+            "text": "General information",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "A",
+            "id": "terms-toggle-btn",
+            "role": "button",
+            "text": "Booking terms",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "details-item-pools-toggle-btn",
+            "role": "",
+            "text": "Pools",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "details-item-facilities_amenities-toggle-btn",
+            "role": "",
+            "text": "Facilities and amenities",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "location-roadmap-map-btn",
+            "role": "",
+            "text": "expanded map to view",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "€35",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "location-satellite-map-btn",
+            "role": "",
+            "text": "3D map",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "Sign up",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "",
+            "role": "",
+            "text": "",
+            "aria": "",
+            "title": "",
+            "disabled": false,
+            "value": ""
+          }
+        ],
+        "calendar_markup": [
+          {
+            "tag": "DIV",
+            "role": null,
+            "cls": "daterangepicker dropdown-menu ltr show-calendar openscenter linked",
+            "text": "Check-in / Check-out\nDecember 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "cls": "calendars row no-gutters",
+            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "cls": "calendars-container",
+            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "cls": "drp-calendar col left",
+            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "cls": "calendar-table",
+            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "cls": "drp-calendar col right",
+            "text": "January 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+          },
+          {
+            "tag": "DIV",
+            "role": null,
+            "cls": "calendar-table",
+            "text": "January 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+          }
+        ]
+      },
       "result": "BOOKING_WIDGET_INSPECTED"
     }
   ],
