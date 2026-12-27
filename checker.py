@@ -304,7 +304,7 @@ def inspect_page(browser, source, arrival_date=None):
                               headings:[...node.querySelectorAll('h1,h2,h3,h4,[class*=title],[class*=name]')].map(e=>(e.innerText||'').trim()).filter(Boolean).slice(0,12)
                             });
                           }
-                          return {button_id:button.id, ancestors};
+                          return {button_id:button.id, card_text:ancestors.map(x=>x.text).join(' || '), ancestors};
                         })""")
                         target_cards = [card for card in result["matching_accommodation_cards"] if "premium family" in card["card_text"].casefold() and "glamping" not in card["card_text"].casefold()]
                         result["target_accommodation_result"] = {"target_label":"Mobil home Premium Family", "found_in_search_results":bool(target_cards), "cards":target_cards}
