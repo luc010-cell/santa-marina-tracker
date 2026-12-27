@@ -32,6 +32,9 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
       - name: Inspect public booking widgets
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: Lucdingen010@gmail.com
         run: python checker.py
       - name: Publish latest observations
         run: |
