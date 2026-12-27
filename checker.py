@@ -128,6 +128,66 @@ def inspect_page(browser, source):
                         if age_inputs.count() > idx:
                             control = page.locator(f"#search-widget-children-ages-input-{idx}")
                             result["age_control_markup"].append(control.evaluate("(el) => el.outerHTML"))
+                            # Inspect Vue component instances without serializing circular objects.
+                            # This reveals whether age options exist in component props/state before
+                            # attempting to interact with the custom dropdown.
+                            result.setdefault("age_vue_probe", []).append(control.evaluate("""root => {
+                              const safe = value => {
+                                if (value == null || typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') return value;
+                                if (Array.isArray(value)) return value.slice(0, 60).map(safe);
+                                if (typeof value === 'object') {
+                                  const out = {};
+                                  for (const key of Object.keys(value).slice(0, 50)) {
+                                    const v = value[key];
+                                    if (v == null || ['string','number','boolean'].includes(typeof v) || Array.isArray(v)) out[key] = safe(v);
+                                    else if (typeof v === 'object') out[key] = {keys:Object.keys(v).slice(0, 30)};
+                                  }
+                                  return out;
+                                }
+                                return String(value);
+                              };
+                              const chain = [];
+                              let node = root;
+                              while (node && chain.length < 8) {
+                                const inst = node.__vueParentComponent || node.__vue__ || null;
+                                if (inst) {
+                                  const props = inst.props || {};
+                                  const state = inst.setupState || {};
+                                  const data = inst.data || {};
+                                  chain.push({
+                                    name: inst.type?.name || inst.type?.__name || inst.type?.__file || 'anonymous',
+                                    propKeys: Object.keys(props),
+                                    props: safe(props),
+                                    setupKeys: Object.keys(state),
+                                    setup: safe(state),
+                                    dataKeys: Object.keys(data),
+                                    data: safe(data),
+                                    optionKeys: Object.keys(inst.type?.props || {})
+                                  });
+                                }
+                                node = node.parentElement;
+                              }
+                              const app = document.querySelector('#app')?.__vue_app__ || document.querySelector('[data-v-app]')?.__vue_app__ || null;
+                              return {
+                                componentChain: chain,
+                                appFound: !!app,
+                                appComponentName: app?._component?.name || app?._component?.__name || null,
+                                vueSelectScripts: [...document.scripts].map(x=>x.src).filter(x=>/vue-select|chunk|app/i.test(x)).slice(0,30)
+                              };
+                            }"""))
+                            # vue-select may react to pointer/mouse events rather than a synthetic click.
+                            result.setdefault("age_event_probe", []).append(control.evaluate("""root => {
+                              const toggle = root.querySelector('.vs__dropdown-toggle') || root;
+                              const before = {expanded:toggle.getAttribute('aria-expanded'), open:root.classList.contains('vs--open')};
+                              for (const type of ['pointerdown','mousedown','click']) {
+                                toggle.dispatchEvent(new MouseEvent(type, {bubbles:true, cancelable:true, view:window}));
+                              }
+                              return {
+                                before,
+                                after:{expanded:toggle.getAttribute('aria-expanded'), open:root.classList.contains('vs--open')},
+                                listbox:root.querySelector('[role="listbox"]')?.outerHTML.slice(0,3000) || null
+                              };
+                            }"""))
                             toggle = control.locator(".vs__dropdown-toggle")
                             if toggle.count():
                                 toggle.evaluate("(el) => el.click()")
