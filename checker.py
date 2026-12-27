@@ -316,6 +316,80 @@ def inspect_page(browser, source, arrival_date=None):
         page.close()
     return result
 
+
+def inspect_locale_markets(browser):
+    """Probe Campsited language-market routes using one identical 14-night stay."""
+    import re
+    from urllib.parse import urlencode
+    base_path = "/campsites-croatia/istria-county/santa-marina-boutique-camping"
+    arrival, departure = "2027-08-12", PROFILE["departure"]
+    query = urlencode([
+        ("accommodationType", "accommodation"), ("numOfAdults", "2"),
+        ("childAges[]", "6"), ("childAges[]", "10"),
+        ("dateFrom", arrival), ("dateTo", departure),
+        ("childAgesNotConfirmed", "false"),
+    ])
+    locales = [
+        ("en", "English"), ("nl", "Dutch"), ("de", "German"),
+        ("fr", "French"), ("it", "Italian"), ("es", "Spanish"),
+        ("hr", "Croatian"), ("pl", "Polish"), ("sv", "Swedish"),
+        ("da", "Danish"), ("no", "Norwegian"), ("fi", "Finnish"),
+        ("cs", "Czech"), ("hu", "Hungarian"), ("sl", "Slovenian"),
+    ]
+    results = []
+    for code, language in locales:
+        page = browser.new_page(locale=code + "-" + code.upper())
+        requested_url = "https://www.campsited.com/" + code + base_path + "?" + query
+        item = {"locale": code, "language": language, "requested_url": requested_url,
+                "arrival": arrival, "departure": departure, "adults": 2, "children_ages": [6, 10]}
+        try:
+            response = page.goto(requested_url, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(2200)
+            item["http_status"] = response.status if response else None
+            item["final_url"] = page.url
+            item["html_lang"] = page.locator("html").get_attribute("lang")
+            item["title"] = page.title()
+            body = page.locator("body").inner_text(timeout=12000)
+            item["dates_present"] = "12/08/27" in body and "26/08/27" in body
+            item["guests_present"] = "2 adults" in body.casefold() and "2 children" in body.casefold()
+            buttons = page.locator('[id^="accommodation-"][id$="-submit-btn"]').evaluate_all("""buttons => buttons.map(button => {
+              let node=button, candidates=[];
+              for(let i=0;i<7&&node;i++,node=node.parentElement){
+                const t=(node.innerText||'').trim().replace(/\\s+/g,' ');
+                if(t.length>30)candidates.push(t.slice(0,1800));
+              }
+              return {button_id:button.id,card_text:candidates.sort((a,b)=>a.length-b.length)[0]||''};
+            })""")
+            target = [x for x in buttons if "premium family" in x["card_text"].casefold()
+                      and "glamping" not in x["card_text"].casefold()]
+            item["target_found"] = bool(target)
+            item["target_cards"] = target
+            item["prices_on_page"] = list(dict.fromkeys(re.findall(r"(?:€|£|\\$)\\s?[0-9][0-9.,]*", body)))[:30]
+            item["locale_confirmed"] = ("/" + code + "/") in page.url
+            if not item["locale_confirmed"]:
+                item["note"] = "Locale redirected; not counted as a separate market."
+            elif not item["dates_present"] or not item["guests_present"]:
+                item["note"] = "Exact dates or occupancy not visibly retained; no price comparison."
+            elif not target:
+                item["note"] = "Exact Premium Family not returned; other accommodation prices excluded."
+            else:
+                item["note"] = "Exact target card found; inspect its total before comparing."
+        except Exception as exc:
+            item["error"] = str(exc)[:240]
+        finally:
+            page.close()
+        results.append(item)
+    return {
+        "criteria": {"accommodation": PROFILE["accommodation"], "arrival": arrival,
+                     "departure": departure, "nights": 14, "adults": 2,
+                     "children_ages": [6, 10]},
+        "markets_tested": len(results),
+        "price_comparison_rule": "Compare only exact Premium Family cards with matching dates and occupancy.",
+        "results": results,
+        "comparison_status": "NO_COMPARABLE_TARGET_PRICES_YET"
+    }
+
+
 def main():
     observations = []
     with sync_playwright() as p:
@@ -326,6 +400,7 @@ def main():
                     observations.append(inspect_page(browser, source, arrival))
             else:
                 observations.append(inspect_page(browser, source, PROFILE["arrival_dates"][0]))
+        market_probe = inspect_locale_markets(browser)
         browser.close()
     state = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -338,6 +413,7 @@ def main():
             for arrival in PROFILE["arrival_dates"]
         ],
         "observations": observations,
+        "european_market_probe": market_probe,
         "availability": "NOT_VERIFIED",
         "prices": "NOT_VERIFIED",
         "european_market_comparison": "NOT_VERIFIED",
