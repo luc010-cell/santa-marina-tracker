@@ -102,7 +102,7 @@ def inspect_page(browser, source):
                 # Probe the requested stay: move linked calendars to Aug/Sep 2027.
                 try:
                     for _ in range(8):
-                        page.locator(".daterangepicker .drp-calendar.left .next").click(timeout=3000)
+                        page.locator(".daterangepicker .drp-calendar.left .next").evaluate("(el) => el.click()")
                         page.wait_for_timeout(120)
                     result["calendar_after_navigation"] = page.locator(".daterangepicker").inner_text(timeout=5000)[:2500]
                     import re
@@ -119,7 +119,7 @@ def inspect_page(browser, source):
                 # Increase children to two and inspect any age selectors.
                 try:
                     for _ in range(2):
-                        page.locator("#search-widget-children-increment-btn").click(timeout=3000)
+                        page.locator("#search-widget-children-increment-btn").evaluate("(el) => el.click()")
                         page.wait_for_timeout(250)
                     result["guest_age_probe"] = {
                       "widget_text": page.locator("body").inner_text()[:2500],
