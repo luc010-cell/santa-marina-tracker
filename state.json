@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T00:18:53.537109+00:00",
+  "checked_at": "2026-12-27T00:21:11.236988+00:00",
   "status": "BOOKING_WIDGET_DISCOVERY",
   "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
   "search": {
@@ -6085,6 +6085,120 @@
         "<div dir=\"auto\" class=\"v-select vs--single vs--unsearchable\" id=\"search-widget-children-ages-input-0\"> <div id=\"vs2__combobox\" role=\"combobox\" aria-expanded=\"false\" aria-owns=\"vs2__listbox\" aria-label=\"Search for option\" class=\"vs__dropdown-toggle\"><div class=\"vs__selected-options\"> <input placeholder=\"Age\" readonly=\"readonly\" aria-autocomplete=\"list\" aria-labelledby=\"vs2__combobox\" aria-controls=\"vs2__listbox\" type=\"search\" autocomplete=\"off\" class=\"vs__search\"></div> <div class=\"vs__actions\"><button type=\"button\" title=\"Clear Selected\" aria-label=\"Clear Selected\" class=\"vs__clear\" style=\"display: none;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\"><path d=\"M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z\"></path></svg></button> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"10\" role=\"presentation\" class=\"vs__open-indicator\"><path d=\"M9.211364 7.59931l4.48338-4.867229c.407008-.441854.407008-1.158247 0-1.60046l-.73712-.80023c-.407008-.441854-1.066904-.441854-1.474243 0L7 5.198617 2.51662.33139c-.407008-.441853-1.066904-.441853-1.474243 0l-.737121.80023c-.407008.441854-.407008 1.158248 0 1.600461l4.48338 4.867228L7 10l2.211364-2.40069z\"></path></svg> <div class=\"vs__spinner\" style=\"display: none;\">Loading...</div></div></div> <ul id=\"vs2__listbox\" role=\"listbox\" style=\"display: none; visibility: hidden;\"></ul> </div>",
         "<div dir=\"auto\" class=\"v-select vs--single vs--unsearchable\" id=\"search-widget-children-ages-input-1\"> <div id=\"vs3__combobox\" role=\"combobox\" aria-expanded=\"false\" aria-owns=\"vs3__listbox\" aria-label=\"Search for option\" class=\"vs__dropdown-toggle\"><div class=\"vs__selected-options\"> <input placeholder=\"Age\" readonly=\"readonly\" aria-autocomplete=\"list\" aria-labelledby=\"vs3__combobox\" aria-controls=\"vs3__listbox\" type=\"search\" autocomplete=\"off\" class=\"vs__search\"></div> <div class=\"vs__actions\"><button type=\"button\" title=\"Clear Selected\" aria-label=\"Clear Selected\" class=\"vs__clear\" style=\"display: none;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\"><path d=\"M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z\"></path></svg></button> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"10\" role=\"presentation\" class=\"vs__open-indicator\"><path d=\"M9.211364 7.59931l4.48338-4.867229c.407008-.441854.407008-1.158247 0-1.60046l-.73712-.80023c-.407008-.441854-1.066904-.441854-1.474243 0L7 5.198617 2.51662.33139c-.407008-.441853-1.066904-.441853-1.474243 0l-.737121.80023c-.407008.441854-.407008 1.158248 0 1.600461l4.48338 4.867228L7 10l2.211364-2.40069z\"></path></svg> <div class=\"vs__spinner\" style=\"display: none;\">Loading...</div></div></div> <ul id=\"vs3__listbox\" role=\"listbox\" style=\"display: none; visibility: hidden;\"></ul> </div>"
       ],
+      "age_vue_probe": [
+        {
+          "componentChain": [
+            {
+              "name": "anonymous",
+              "propKeys": [],
+              "props": {},
+              "setupKeys": [],
+              "setup": {},
+              "dataKeys": [],
+              "data": {},
+              "optionKeys": []
+            },
+            {
+              "name": "anonymous",
+              "propKeys": [],
+              "props": {},
+              "setupKeys": [],
+              "setup": {},
+              "dataKeys": [],
+              "data": {},
+              "optionKeys": []
+            },
+            {
+              "name": "anonymous",
+              "propKeys": [],
+              "props": {},
+              "setupKeys": [],
+              "setup": {},
+              "dataKeys": [],
+              "data": {},
+              "optionKeys": []
+            }
+          ],
+          "appFound": false,
+          "appComponentName": null,
+          "vueSelectScripts": [
+            "https://www.campsited.com/assets/js/app.js?id=4fe3f77351f1afb81098",
+            "https://www.campsited.com/assets/js/chunks/0.js?id=747055a540c877f69799",
+            "https://www.campsited.com/assets/js/chunks/2.js?id=82ea7e99f629c97da9cb",
+            "https://www.campsited.com/assets/js/chunks/3.js?id=c5a119f540d13657c7d1",
+            "https://www.campsited.com/assets/js/chunks/7.js?id=013d91638e732535a4f0",
+            "https://www.campsited.com/assets/js/chunks/9.js?id=bce1e10ff5363436c252"
+          ]
+        },
+        {
+          "componentChain": [
+            {
+              "name": "anonymous",
+              "propKeys": [],
+              "props": {},
+              "setupKeys": [],
+              "setup": {},
+              "dataKeys": [],
+              "data": {},
+              "optionKeys": []
+            },
+            {
+              "name": "anonymous",
+              "propKeys": [],
+              "props": {},
+              "setupKeys": [],
+              "setup": {},
+              "dataKeys": [],
+              "data": {},
+              "optionKeys": []
+            },
+            {
+              "name": "anonymous",
+              "propKeys": [],
+              "props": {},
+              "setupKeys": [],
+              "setup": {},
+              "dataKeys": [],
+              "data": {},
+              "optionKeys": []
+            }
+          ],
+          "appFound": false,
+          "appComponentName": null,
+          "vueSelectScripts": [
+            "https://www.campsited.com/assets/js/app.js?id=4fe3f77351f1afb81098",
+            "https://www.campsited.com/assets/js/chunks/0.js?id=747055a540c877f69799",
+            "https://www.campsited.com/assets/js/chunks/2.js?id=82ea7e99f629c97da9cb",
+            "https://www.campsited.com/assets/js/chunks/3.js?id=c5a119f540d13657c7d1",
+            "https://www.campsited.com/assets/js/chunks/7.js?id=013d91638e732535a4f0",
+            "https://www.campsited.com/assets/js/chunks/9.js?id=bce1e10ff5363436c252"
+          ]
+        }
+      ],
+      "age_event_probe": [
+        {
+          "before": {
+            "expanded": "false",
+            "open": false
+          },
+          "after": {
+            "expanded": "false",
+            "open": false
+          },
+          "listbox": "<ul id=\"vs2__listbox\" role=\"listbox\" style=\"display: none; visibility: hidden;\"></ul>"
+        },
+        {
+          "before": {
+            "expanded": "false",
+            "open": false
+          },
+          "after": {
+            "expanded": "false",
+            "open": false
+          },
+          "listbox": "<ul id=\"vs3__listbox\" role=\"listbox\" style=\"display: none; visibility: hidden;\"></ul>"
+        }
+      ],
       "age_dropdown_options": [
         [],
         []
@@ -6092,15 +6206,15 @@
       "age_dropdown_state": [
         {
           "toggle_found": true,
-          "input_parent_html": "<div id=\"vs2__combobox\" role=\"combobox\" aria-expanded=\"false\" aria-owns=\"vs2__listbox\" aria-label=\"Search for option\" class=\"vs__dropdown-toggle\"><div class=\"vs__selected-options\"> <input placeholder=\"Age\" readonly=\"readonly\" aria-autocomplete=\"list\" aria-labelledby=\"vs2__combobox\" aria-controls=\"vs2__listbox\" type=\"search\" autocomplete=\"off\" class=\"vs__search\"></div> <div class=\"vs__actions\"><button type=\"button\" title=\"Clear Selected\" aria-label=\"Clear Selected\" class=\"vs__clear\" style=\"display: none;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\"><path d=\"M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z\"></path></svg></button> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"10\" role=\"presentation\" class=\"vs__open-indicator\"><path d=\"M9.211364 7.59931l4.48338-4.867229c.407008-.441854.407008-1.158247 0-1.60046l-.73712-.80023c-.407008-.441854-1.066904-.441854-1.474243 0L7 5.198617 2.51662.33139c-.407008-.441853-1.066904-.441853-1.474243 0l-.737121.80023c-.407008.441854-.407008 1.158248 0 1.600461l4.48338 4.867228L7 10l2.211364-2.40069z\"></path></svg> <div class=\"vs__spinner\" style=\"display: none;\">Loading...</div></div></div>",
+          "input_parent_html": "<div id=\"vs2__combobox\" role=\"combobox\" aria-expanded=\"true\" aria-owns=\"vs2__listbox\" aria-label=\"Search for option\" class=\"vs__dropdown-toggle\"><div class=\"vs__selected-options\"> <input placeholder=\"Age\" readonly=\"readonly\" aria-autocomplete=\"list\" aria-labelledby=\"vs2__combobox\" aria-controls=\"vs2__listbox\" type=\"search\" autocomplete=\"off\" class=\"vs__search\"></div> <div class=\"vs__actions\"><button type=\"button\" title=\"Clear Selected\" aria-label=\"Clear Selected\" class=\"vs__clear\" style=\"display: none;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\"><path d=\"M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z\"></path></svg></button> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"10\" role=\"presentation\" class=\"vs__open-indicator\"><path d=\"M9.211364 7.59931l4.48338-4.867229c.407008-.441854.407008-1.158247 0-1.60046l-.73712-.80023c-.407008-.441854-1.066904-.441854-1.474243 0L7 5.198617 2.51662.33139c-.407008-.441853-1.066904-.441853-1.474243 0l-.737121.80023c-.407008.441854-.407008 1.158248 0 1.600461l4.48338 4.867228L7 10l2.211364-2.40069z\"></path></svg> <div class=\"vs__spinner\" style=\"display: none;\">Loading...</div></div></div>",
           "visible_dropdowns": 0,
-          "active_selects": 0
+          "active_selects": 1
         },
         {
           "toggle_found": true,
-          "input_parent_html": "<div id=\"vs3__combobox\" role=\"combobox\" aria-expanded=\"false\" aria-owns=\"vs3__listbox\" aria-label=\"Search for option\" class=\"vs__dropdown-toggle\"><div class=\"vs__selected-options\"> <input placeholder=\"Age\" readonly=\"readonly\" aria-autocomplete=\"list\" aria-labelledby=\"vs3__combobox\" aria-controls=\"vs3__listbox\" type=\"search\" autocomplete=\"off\" class=\"vs__search\"></div> <div class=\"vs__actions\"><button type=\"button\" title=\"Clear Selected\" aria-label=\"Clear Selected\" class=\"vs__clear\" style=\"display: none;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\"><path d=\"M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z\"></path></svg></button> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"10\" role=\"presentation\" class=\"vs__open-indicator\"><path d=\"M9.211364 7.59931l4.48338-4.867229c.407008-.441854.407008-1.158247 0-1.60046l-.73712-.80023c-.407008-.441854-1.066904-.441854-1.474243 0L7 5.198617 2.51662.33139c-.407008-.441853-1.066904-.441853-1.474243 0l-.737121.80023c-.407008.441854-.407008 1.158248 0 1.600461l4.48338 4.867228L7 10l2.211364-2.40069z\"></path></svg> <div class=\"vs__spinner\" style=\"display: none;\">Loading...</div></div></div>",
+          "input_parent_html": "<div id=\"vs3__combobox\" role=\"combobox\" aria-expanded=\"true\" aria-owns=\"vs3__listbox\" aria-label=\"Search for option\" class=\"vs__dropdown-toggle\"><div class=\"vs__selected-options\"> <input placeholder=\"Age\" readonly=\"readonly\" aria-autocomplete=\"list\" aria-labelledby=\"vs3__combobox\" aria-controls=\"vs3__listbox\" type=\"search\" autocomplete=\"off\" class=\"vs__search\"></div> <div class=\"vs__actions\"><button type=\"button\" title=\"Clear Selected\" aria-label=\"Clear Selected\" class=\"vs__clear\" style=\"display: none;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"10\" height=\"10\"><path d=\"M6.895455 5l2.842897-2.842898c.348864-.348863.348864-.914488 0-1.263636L9.106534.261648c-.348864-.348864-.914489-.348864-1.263636 0L5 3.104545 2.157102.261648c-.348863-.348864-.914488-.348864-1.263636 0L.261648.893466c-.348864.348864-.348864.914489 0 1.263636L3.104545 5 .261648 7.842898c-.348864.348863-.348864.914488 0 1.263636l.631818.631818c.348864.348864.914773.348864 1.263636 0L5 6.895455l2.842898 2.842897c.348863.348864.914772.348864 1.263636 0l.631818-.631818c.348864-.348864.348864-.914489 0-1.263636L6.895455 5z\"></path></svg></button> <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"10\" role=\"presentation\" class=\"vs__open-indicator\"><path d=\"M9.211364 7.59931l4.48338-4.867229c.407008-.441854.407008-1.158247 0-1.60046l-.73712-.80023c-.407008-.441854-1.066904-.441854-1.474243 0L7 5.198617 2.51662.33139c-.407008-.441853-1.066904-.441853-1.474243 0l-.737121.80023c-.407008.441854-.407008 1.158248 0 1.600461l4.48338 4.867228L7 10l2.211364-2.40069z\"></path></svg> <div class=\"vs__spinner\" style=\"display: none;\">Loading...</div></div></div>",
           "visible_dropdowns": 0,
-          "active_selects": 0
+          "active_selects": 2
         }
       ],
       "guest_age_probe": {
