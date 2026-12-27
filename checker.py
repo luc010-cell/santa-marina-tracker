@@ -125,12 +125,12 @@ def inspect_page(browser, source):
                     age_selection = []
                     for idx, wanted_age in enumerate(["6", "10"]):
                         if age_inputs.count() > idx:
-                            age_inputs.nth(idx).click()
-                            page.wait_for_timeout(250)
+                            age_inputs.nth(idx).evaluate("(el) => el.click()")
+                            page.wait_for_timeout(400)
                             options = page.locator(".vs__dropdown-option")
                             option_texts = options.all_inner_texts()
                             result.setdefault("age_dropdown_options", []).append(option_texts[:30])
-                            matching = options.filter(has_text=re.compile(r"^\\s*" + wanted_age + r"\\s*$"))
+                            matching = options.filter(has_text=re.compile(r"^\s*" + wanted_age + r"\s*$"))
                             if matching.count():
                                 matching.first.click()
                                 page.wait_for_timeout(250)
