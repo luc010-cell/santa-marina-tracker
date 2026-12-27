@@ -115,47 +115,63 @@ def inspect_page(browser, source, arrival_date=None):
                     month_steps.append(page.locator('body').inner_text()[-1800:])
                 selection_probe = {'attempted': False}
                 try:
-                    # Select the intended date range, then set both child ages.
+                    # Capture calendar day markup to identify stable date attributes.
                     days = page.locator('button[name="day"]')
                     selection_probe['day_button_count'] = days.count()
-                    if days.count() >= 61:
-                        day_info = days.evaluate_all("""els => els.map((e,i)=>({
-                          i, text:(e.innerText||'').trim(), disabled:e.disabled,
-                          ariaDisabled:e.getAttribute('aria-disabled'),
-                          title:e.getAttribute('title'),
-                          month:e.getAttribute('data-date')||e.getAttribute('data-day')||''
-                        }))""")
-                        selection_probe['day_buttons'] = day_info
-                        # The two visible month grids are Aug and Sep 2027.
-                        # Match by displayed day and use the first grid for Aug.
-                        aug12 = next((x['i'] for x in day_info[:31] if x['text']=='12'), None)
-                        aug26 = next((x['i'] for x in day_info[:31] if x['text']=='26'), None)
-                        if aug12 is not None and aug26 is not None:
-                            days.nth(aug12).click()
-                            page.wait_for_timeout(250)
-                            page.locator('button[name="day"]').nth(aug26).click()
-                            page.wait_for_timeout(250)
-                            selection_probe['dates_clicked'] = True
+                    day_info = days.evaluate_all("""els => els.map((e,i)=>({
+                      i, text:(e.innerText||'').trim(), disabled:e.disabled,
+                      ariaDisabled:e.getAttribute('aria-disabled'),
+                      title:e.getAttribute('title'),
+                      date:e.getAttribute('data-date')||e.getAttribute('data-day')||'',
+                      html:e.outerHTML.slice(0,700),
+                      parent:(e.parentElement?.outerHTML||'').slice(0,1000)
+                    }))""")
+                    selection_probe['day_buttons'] = day_info
+                    # Two adjacent month grids are rendered. August is the first 31 cells.
+                    aug12 = next((x['i'] for x in day_info[:31] if x['text']=='12' and not x['disabled']), None)
+                    if aug12 is not None:
+                        days.nth(aug12).click()
+                        page.wait_for_timeout(350)
+                        selection_probe['after_arrival_click'] = {
+                          'calendar_text':page.locator('body').inner_text()[-1400:],
+                          'buttons':page.locator('button[name="day"]').evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className,aria:e.getAttribute('aria-label')})).slice(0,35)")
+                        }
+                        # Re-query after React/Vue rerender; select Aug 26 from first month grid.
+                        fresh = page.locator('button[name="day"]')
+                        fresh_info = fresh.evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className} ))")
+                        aug26 = next((x['i'] for x in fresh_info[:31] if x['text']=='26' and not x['disabled']), None)
+                        if aug26 is not None:
+                            fresh.nth(aug26).click()
+                            page.wait_for_timeout(350)
+                            selection_probe['departure_clicked'] = True
                         else:
-                            selection_probe['date_error'] = 'Could not identify Aug 12 and Aug 26 in first calendar grid'
-                    # Children count defaults to zero. Increase twice, then explicitly set ages.
+                            selection_probe['date_error'] = 'Aug 26 not found in first calendar grid after selecting arrival'
+                    else:
+                        selection_probe['date_error'] = 'Aug 12 not found in first calendar grid'
+                    # Children count defaults to zero. Increase twice, then inspect custom age controls.
                     inc = page.get_by_role('button', name='Increase')
                     selection_probe['increase_button_count'] = inc.count()
                     if inc.count() >= 2:
                         inc.nth(1).click()
-                        page.wait_for_timeout(120)
+                        page.wait_for_timeout(180)
                         page.get_by_role('button', name='Increase').nth(1).click()
-                        page.wait_for_timeout(250)
-                    age_buttons = page.get_by_role('button', name='Specify Age')
-                    selection_probe['age_button_count'] = age_buttons.count()
+                        page.wait_for_timeout(350)
+                    selection_probe['age_control_markup'] = page.locator('body').evaluate("""body => [...body.querySelectorAll('*')]
+                      .filter(e => (e.children.length===0) && (e.textContent||'').trim()==='Specify Age')
+                      .map(e=>({tag:e.tagName,role:e.getAttribute('role'),cls:String(e.className),html:e.parentElement?.outerHTML.slice(0,2200)})).slice(0,8)""")
                     age_diagnostics = []
                     for idx, age in enumerate(PROFILE['children_ages']):
-                        age_buttons = page.get_by_role('button', name='Specify Age')
-                        if idx < age_buttons.count():
-                            age_buttons.nth(idx).click()
-                            page.wait_for_timeout(150)
-                            # Capture the opened age menu before selecting.
-                            age_diagnostics.append(page.locator('body').inner_text()[-900:])
+                        age_text = page.get_by_text('Specify Age', exact=True)
+                        if idx < age_text.count():
+                            age_text.nth(idx).click()
+                            page.wait_for_timeout(250)
+                            diag = page.locator('body').evaluate("""body => ({
+                              tail:body.innerText.slice(-1200),
+                              options:[...body.querySelectorAll('[role=option],option,button,[role=menuitem]')].filter(e=>{
+                                const r=e.getBoundingClientRect();return r.width>0&&r.height>0;
+                              }).map(e=>({tag:e.tagName,role:e.getAttribute('role'),text:(e.innerText||e.textContent||'').trim(),html:e.outerHTML.slice(0,500)})).slice(-45)
+                            })""")
+                            age_diagnostics.append(diag)
                             option = page.get_by_role('option', name=str(age), exact=True)
                             if option.count():
                                 option.first.click()
@@ -163,10 +179,13 @@ def inspect_page(browser, source, arrival_date=None):
                                 candidate = page.get_by_text(str(age), exact=True)
                                 if candidate.count():
                                     candidate.last.click()
-                            page.wait_for_timeout(200)
+                            page.wait_for_timeout(250)
                     selection_probe['age_menu_diagnostics'] = age_diagnostics
                     selection_probe['attempted'] = True
                     selection_probe['visible_status'] = page.locator('body').inner_text()[-1800:]
+                    selection_probe['age_selected_labels'] = page.locator('body').evaluate("""body => [...body.querySelectorAll('*')]
+                      .filter(e=>e.children.length===0 && /^(6|10)$/.test((e.textContent||'').trim()))
+                      .map(e=>({text:(e.textContent||'').trim(),parent:e.parentElement?.outerHTML.slice(0,700)})).slice(-12)""")
                     apply = page.get_by_role('button', name='Apply')
                     selection_probe['apply_enabled'] = apply.count() > 0 and apply.first.is_enabled()
                     if selection_probe['apply_enabled']:
@@ -174,6 +193,8 @@ def inspect_page(browser, source, arrival_date=None):
                         page.wait_for_timeout(1800)
                         selection_probe['applied'] = True
                         selection_probe['post_apply_excerpt'] = page.locator('body').inner_text()[-5000:]
+                except Exception as selection_error:
+                    selection_probe['error'] = str(selection_error)[:500]
                 except Exception as selection_error:
                     selection_probe['error'] = str(selection_error)[:500]
                 calendar_before=page.locator('body').inner_text()[-4500:]
