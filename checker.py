@@ -191,6 +191,19 @@ def inspect_page(browser, source, arrival_date=None):
                         page.wait_for_timeout(1800)
                         selection_probe['applied'] = True
                         selection_probe['post_apply_excerpt'] = page.locator('body').inner_text()[-5000:]
+                        selection_probe['post_apply_url'] = page.url
+                        selection_probe['post_apply_target_cards'] = page.locator('body').evaluate("""body => {
+                          const nodes=[...body.querySelectorAll('h1,h2,h3,h4,[role=heading]')];
+                          return nodes.filter(e=>/premium\\s+family/i.test((e.innerText||'').trim())).map(e=>{
+                            let node=e, ancestors=[];
+                            for(let i=0;i<7&&node;i++,node=node.parentElement){
+                              const t=(node.innerText||'').trim().replace(/\\s+/g,' ');
+                              if(t.length>20) ancestors.push({level:i,tag:node.tagName,cls:String(node.className||'').slice(0,160),text:t.slice(0,2200)});
+                            }
+                            return {heading:(e.innerText||'').trim(),ancestors};
+                          });
+                        }""")
+                        selection_probe['post_apply_booking_controls'] = page.locator('button,a,[role=button]').evaluate_all("""els=>els.filter(e=>/book|select|availability|price|date/i.test((e.innerText||e.getAttribute('aria-label')||'').trim())).map(e=>({tag:e.tagName,text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),href:e.href||null,disabled:!!e.disabled})).slice(0,80)""")
                 except Exception as selection_error:
                     selection_probe['error'] = str(selection_error)[:500]
                 except Exception as selection_error:
