@@ -127,65 +127,56 @@ def inspect_page(browser, source, arrival_date=None):
                       parent:(e.parentElement?.outerHTML||'').slice(0,1000)
                     }))""")
                     selection_probe['day_buttons'] = day_info
-                    # Two adjacent month grids are rendered. August is the first 31 cells.
-                    aug12 = next((x['i'] for x in day_info[:31] if x['text']=='12' and not x['disabled']), None)
-                    if aug12 is not None:
-                        days.nth(aug12).click()
-                        page.wait_for_timeout(350)
+                    # Two adjacent month grids are rendered. Select the requested arrival day
+                    # (not a hard-coded day) only when PiNCAMP marks it available.
+                    aug_arrival = next((x['i'] for x in day_info[:31]
+                                        if x['text']==str(arrival_day)
+                                        and 'rdp-day_available' in x['html']), None)
+                    if aug_arrival is not None:
+                        days.nth(aug_arrival).click()
+                        page.wait_for_timeout(500)
                         selection_probe['after_arrival_click'] = {
                           'calendar_text':page.locator('body').inner_text()[-1400:],
-                          'buttons':page.locator('button[name="day"]').evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className,aria:e.getAttribute('aria-label')})).slice(0,35)")
+                          'buttons':page.locator('button[name="day"]').evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className})).slice(0,35)")
                         }
-                        # Re-query after React/Vue rerender; select Aug 26 from first month grid.
                         fresh = page.locator('button[name="day"]')
-                        fresh_info = fresh.evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className} ))")
-                        aug26 = next((x['i'] for x in fresh_info[:31] if x['text']=='26' and not x['disabled']), None)
+                        fresh_info = fresh.evaluate_all("els=>els.map((e,i)=>({i,text:(e.innerText||'').trim(),disabled:e.disabled,cls:e.className}))")
+                        aug26 = next((x['i'] for x in fresh_info[:31] if x['text']=='26' and 'rdp-day_available' in x['cls']), None)
                         if aug26 is not None:
                             fresh.nth(aug26).click()
-                            page.wait_for_timeout(350)
+                            page.wait_for_timeout(500)
                             selection_probe['departure_clicked'] = True
                         else:
-                            selection_probe['date_error'] = 'Aug 26 not found in first calendar grid after selecting arrival'
+                            selection_probe['date_error'] = 'Aug 26 is not marked available after arrival selection'
                     else:
-                        selection_probe['date_error'] = 'Aug 12 not found in first calendar grid'
-                    # Children count defaults to zero. Increase twice, then inspect custom age controls.
+                        selection_probe['date_error'] = f'Aug {arrival_day} is not marked available in PiNCAMP calendar'
+                    # Set child count to two, then select ages through the native
+                    # select controls. The visible "Specify Age" option is not clickable.
                     inc = page.get_by_role('button', name='Increase')
                     selection_probe['increase_button_count'] = inc.count()
                     if inc.count() >= 2:
                         inc.nth(1).click()
                         page.wait_for_timeout(180)
                         page.get_by_role('button', name='Increase').nth(1).click()
-                        page.wait_for_timeout(350)
-                    selection_probe['age_control_markup'] = page.locator('body').evaluate("""body => [...body.querySelectorAll('*')]
-                      .filter(e => (e.children.length===0) && (e.textContent||'').trim()==='Specify Age')
-                      .map(e=>({tag:e.tagName,role:e.getAttribute('role'),cls:String(e.className),html:e.parentElement?.outerHTML.slice(0,2200)})).slice(0,8)""")
-                    age_diagnostics = []
+                        page.wait_for_timeout(500)
+                    selection_probe['age_selects'] = page.locator('select').evaluate_all("""els => els.map((e,i)=>({
+                      i,id:e.id,name:e.name,value:e.value,visible:(()=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0})(),
+                      options:[...e.options].map(o=>({text:(o.textContent||'').trim(),value:o.value})).slice(0,25)
+                    })).filter(x=>x.options.some(o=>/Specify Age/i.test(o.text)))""")
+                    age_selection = []
+                    age_selects = page.locator('select').filter(has=page.locator('option', has_text='Specify Age'))
                     for idx, age in enumerate(PROFILE['children_ages']):
-                        age_text = page.get_by_text('Specify Age', exact=True)
-                        if idx < age_text.count():
-                            age_text.nth(idx).click()
-                            page.wait_for_timeout(250)
-                            diag = page.locator('body').evaluate("""body => ({
-                              tail:body.innerText.slice(-1200),
-                              options:[...body.querySelectorAll('[role=option],option,button,[role=menuitem]')].filter(e=>{
-                                const r=e.getBoundingClientRect();return r.width>0&&r.height>0;
-                              }).map(e=>({tag:e.tagName,role:e.getAttribute('role'),text:(e.innerText||e.textContent||'').trim(),html:e.outerHTML.slice(0,500)})).slice(-45)
-                            })""")
-                            age_diagnostics.append(diag)
-                            option = page.get_by_role('option', name=str(age), exact=True)
-                            if option.count():
-                                option.first.click()
-                            else:
-                                candidate = page.get_by_text(str(age), exact=True)
-                                if candidate.count():
-                                    candidate.last.click()
-                            page.wait_for_timeout(250)
-                    selection_probe['age_menu_diagnostics'] = age_diagnostics
+                        if age_selects.count() > idx:
+                            sel = age_selects.nth(idx)
+                            try:
+                                sel.select_option(label=str(age))
+                                age_selection.append({'age':age,'selected':True})
+                            except Exception as age_exc:
+                                age_selection.append({'age':age,'selected':False,'error':str(age_exc)[:180]})
+                    selection_probe['age_selection'] = age_selection
                     selection_probe['attempted'] = True
                     selection_probe['visible_status'] = page.locator('body').inner_text()[-1800:]
-                    selection_probe['age_selected_labels'] = page.locator('body').evaluate("""body => [...body.querySelectorAll('*')]
-                      .filter(e=>e.children.length===0 && /^(6|10)$/.test((e.textContent||'').trim()))
-                      .map(e=>({text:(e.textContent||'').trim(),parent:e.parentElement?.outerHTML.slice(0,700)})).slice(-12)""")
+                    selection_probe['age_selected_values'] = age_selects.evaluate_all("els=>els.map(e=>({value:e.value,label:e.selectedOptions[0]?.textContent?.trim()||''}))")
                     apply = page.get_by_role('button', name='Apply')
                     selection_probe['apply_enabled'] = apply.count() > 0 and apply.first.is_enabled()
                     if selection_probe['apply_enabled']:
