@@ -27,6 +27,8 @@ SOURCES = [
      "labels": ["Premium Family"]},
     {"name": "DirectBooking.ro", "url": "https://croatia.directbooking.ro/cazare-boutique-camping-santa-marina-istria-oferta-rezervare-sejur-3264606.aspx",
      "labels": ["Premium Family", "4+1"]},
+    {"name": "Official booking engine (PHOBS)", "url": "https://book.santamarina-camping.com/book.php?checkin={checkin}&checkout={checkout}&companyid=498&crcid=cc8e7f02b4a21d32ba6233d73bf51ebf&ibelang=en&page=cross_selling",
+     "labels": ["Premium Family", "Premium Family (4+1)"]},
 ]
 
 def inspect_page(browser, source, arrival_date=None):
@@ -57,7 +59,9 @@ def inspect_page(browser, source, arrival_date=None):
             network_probe.append({"probe_error": str(probe_exc)[:160]})
     page.on("response", record_response)
     try:
-        response = page.goto(source["url"], wait_until="domcontentloaded", timeout=60000)
+        requested_url = source["url"].format(checkin=arrival_date, checkout=PROFILE["departure"])
+        result["url"] = requested_url
+        response = page.goto(requested_url, wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(5000)
         result["http_status"] = response.status if response else None
         result["final_url"] = page.url
