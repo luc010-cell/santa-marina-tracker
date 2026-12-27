@@ -28,6 +28,24 @@ SOURCES = [
 def inspect_page(browser, source):
     page = browser.new_page(locale="nl-NL")
     result = {"source": source["name"], "url": source["url"]}
+    network_probe = []
+    def record_response(response):
+        try:
+            request_url = response.url
+            content_type = response.headers.get("content-type", "")
+            relevant_url = any(word in request_url.lower() for word in ["age", "child", "guest", "booking", "search", "option", "availability"])
+            if "json" in content_type.lower() or relevant_url:
+                entry = {"url": request_url[:500], "status": response.status, "content_type": content_type[:120]}
+                try:
+                    body_text = response.text()
+                    if body_text and ("json" in content_type.lower() or relevant_url):
+                        entry["body_excerpt"] = body_text[:5000]
+                except Exception as body_exc:
+                    entry["body_error"] = str(body_exc)[:160]
+                network_probe.append(entry)
+        except Exception as probe_exc:
+            network_probe.append({"probe_error": str(probe_exc)[:160]})
+    page.on("response", record_response)
     try:
         response = page.goto(source["url"], wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(5000)
@@ -46,6 +64,7 @@ def inspect_page(browser, source):
           fields:[...f.querySelectorAll('input,select,button')].map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',value:e.value||'',placeholder:e.placeholder||''}))
         }))""")
         result["booking_iframes"] = page.locator("iframe").evaluate_all("els => els.map(e => e.src).filter(Boolean)")
+        result["network_probe"] = network_probe[:100]
         # Capture the text belonging to each Campsited accommodation card so
         # the Premium Family product can be matched to its own booking control.
         if source["name"] == "Campsited":
