@@ -106,9 +106,9 @@ def inspect_page(browser, source):
                         page.wait_for_timeout(120)
                     result["calendar_after_navigation"] = page.locator(".daterangepicker").inner_text(timeout=5000)[:2500]
                     import re
-                    page.locator(".daterangepicker .drp-calendar.left td").filter(has_text=re.compile(r"^\s*9\s*$")).first.click(timeout=5000)
+                    page.locator(".daterangepicker .drp-calendar.left td").filter(has_text=re.compile(r"^\s*9\s*$")).first.evaluate("(el) => el.click()")
                     page.wait_for_timeout(250)
-                    page.locator(".daterangepicker .drp-calendar.right td").filter(has_text=re.compile(r"^\s*26\s*$")).first.click(timeout=5000)
+                    page.locator(".daterangepicker .drp-calendar.right td").filter(has_text=re.compile(r"^\s*26\s*$")).first.evaluate("(el) => el.click()")
                     page.wait_for_timeout(800)
                     result["selected_dates_probe"] = {
                       "date_fields": page.locator("#search-widget-date-start-input, #search-widget-date-finish-input").evaluate_all("els => els.map(e=>({id:e.id,text:(e.innerText||'').trim(),value:e.value||''}))"),
@@ -121,10 +121,22 @@ def inspect_page(browser, source):
                     for _ in range(2):
                         page.locator("#search-widget-children-increment-btn").evaluate("(el) => el.click()")
                         page.wait_for_timeout(250)
+                    age_inputs = page.locator('input[placeholder="Age"]')
+                    if age_inputs.count() >= 2:
+                        age_inputs.nth(0).fill("6")
+                        age_inputs.nth(1).fill("10")
                     result["guest_age_probe"] = {
                       "widget_text": page.locator("body").inner_text()[:2500],
                       "guest_controls": page.locator('[id*="child"], [name*="child"], input, select').evaluate_all("""els => els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({tag:e.tagName,id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',text:(e.innerText||'').trim().slice(0,80),placeholder:e.placeholder||''})).slice(0,100)""")
                     }
+                    age_values = age_inputs.evaluate_all("els => els.map(e => e.value)")
+                    result["age_values_after_fill"] = age_values
+                    date_fields = page.locator("#search-widget-date-start-input, #search-widget-date-finish-input").evaluate_all("els => els.map(e => (e.innerText||e.value||'').trim())")
+                    result["date_fields_before_search"] = date_fields
+                    if len(date_fields) == 2 and all(date_fields) and age_values[:2] == ["6", "10"]:
+                        page.locator("#search-widget-submit-btn").evaluate("(el) => el.click()")
+                        page.wait_for_timeout(5000)
+                        result["availability_search_result"] = {"url": page.url, "body_text": page.locator("body").inner_text()[:10000]}
                 except Exception as guest_exc:
                     result["guest_age_probe_error"] = str(guest_exc)[:250]
             except Exception as exc:
