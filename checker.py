@@ -509,8 +509,11 @@ def inspect_page(browser, source, arrival_date=None):
         if source["name"] == "PiNCAMP / ADAC":
             matches = result.get("date_picker_probe", {}).get("selection_probe", {}).get("post_apply_body_matches", [])
             target_context = " ".join(matches).casefold()
+            date_error = result.get("date_picker_probe", {}).get("selection_probe", {}).get("date_error", "")
             if "these dates are fully booked" in target_context:
                 result["target_stay_status"] = "FULLY_BOOKED_FOR_SELECTED_DATES"
+            elif "not marked available" in date_error.casefold():
+                result["target_stay_status"] = "ARRIVAL_DATE_NOT_AVAILABLE_IN_CALENDAR"
             elif "show more prices" in target_context and "premium family" in target_context:
                 result["target_stay_status"] = "PRICE_OR_BOOKING_OPTION_VISIBLE_REQUIRES_CARD_MATCH"
             else:
