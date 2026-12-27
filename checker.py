@@ -650,15 +650,16 @@ def verified_alert_facts(state):
     return facts
 
 
-def send_resend_alerts(previous, current):
-    """Send only newly verified availability or a lower exact-match EUR total."""
+def send_apps_script_alerts(previous, current):
+    """Send only newly verified availability or a lower exact-match EUR total via Google Apps Script."""
     import os
     import urllib.request
     import urllib.error
 
-    api_key = os.getenv("RESEND_API_KEY")
+    endpoint = os.getenv("APPS_SCRIPT_WEBHOOK_URL", "").strip()
+    secret = os.getenv("APPS_SCRIPT_SECRET", "").strip()
     recipient = os.getenv("ALERT_EMAIL", "Lucdingen010@gmail.com")
-    if not api_key:
+    if not endpoint or not secret:
         return {"status": "NOT_CONFIGURED", "sent": 0}
 
     old_facts = verified_alert_facts(previous or {})
@@ -694,25 +695,30 @@ def send_resend_alerts(previous, current):
         if item.get("url"):
             lines.append(f"Bekijk: {item['url']}")
         lines.append("")
+
     payload = {
-        "from": "Santa Marina Tracker <onboarding@resend.dev>",
-        "to": [recipient],
+        "secret": secret,
+        "to": recipient,
         "subject": "Santa Marina: nieuwe beschikbaarheid of lagere prijs",
-        "text": "\n".join(lines),
+        "body": "\\n".join(lines),
     }
     request = urllib.request.Request(
-        "https://api.resend.com/emails",
+        endpoint,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        headers={"Content-Type": "application/json"},
         method="POST",
     )
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             result = json.loads(response.read().decode("utf-8"))
-        return {"status": "SENT", "sent": len(alerts), "resend_id": result.get("id")}
+        if result.get("ok") is True:
+            return {"status": "SENT", "sent": len(alerts)}
+        return {"status": "SEND_ERROR", "sent": 0, "error": str(result)[:500]}
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:500]
         return {"status": "SEND_ERROR", "sent": 0, "error": detail}
+    except Exception as exc:
+        return {"status": "SEND_ERROR", "sent": 0, "error": str(exc)[:500]}
 
 
 def main():
@@ -755,7 +761,7 @@ def main():
         "european_market_comparison": "NOT_VERIFIED",
         "alerts": "NOT_CONFIGURED",
     }
-    state["alerts"] = send_resend_alerts(previous_state, state)
+    state["alerts"] = send_apps_script_alerts(previous_state, state)
     Path("state.json").write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(state, indent=2, ensure_ascii=False))
 
