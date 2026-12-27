@@ -174,7 +174,7 @@ def inspect_page(browser, source):
                     for _ in range(2):
                         page.locator("#search-widget-children-increment-btn").evaluate("(el) => el.click()")
                         page.wait_for_timeout(250)
-                    age_inputs = page.locator('input[placeholder="Age"]')
+                    age_inputs = page.locator('div[id^="search-widget-children-ages-input-"]')
                     age_selection = []
                     result["age_control_markup"] = []
                     for idx, wanted_age in enumerate(["6", "10"]):
@@ -280,7 +280,7 @@ def inspect_page(browser, source):
                       "widget_text": page.locator("body").inner_text()[:2500],
                       "guest_controls": page.locator('[id*="child"], [name*="child"], input, select').evaluate_all("""els => els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({tag:e.tagName,id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',text:(e.innerText||'').trim().slice(0,80),placeholder:e.placeholder||''})).slice(0,100)""")
                     }
-                    age_values = age_inputs.evaluate_all("els => els.map(e => e.value)")
+                    age_values = age_inputs.evaluate_all("els => els.map(e => (e.querySelector('.vs__selected')?.textContent || '').trim())")
                     result["age_selection_attempts"] = age_selection
                     result["age_values_after_fill"] = age_values
                     date_fields = page.locator("#search-widget-date-start-input, #search-widget-date-finish-input").evaluate_all("els => els.map(e => (e.innerText||e.value||'').trim())")
