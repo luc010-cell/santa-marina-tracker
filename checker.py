@@ -518,14 +518,23 @@ def inspect_page(browser, source, arrival_date=None):
             matches = result.get("date_picker_probe", {}).get("selection_probe", {}).get("post_apply_body_matches", [])
             target_context = " ".join(matches).casefold()
             date_error = result.get("date_picker_probe", {}).get("selection_probe", {}).get("date_error", "")
-            if "these dates are fully booked" in target_context:
+            # A generic calendar message is not enough: only classify a stay when
+            # the exact Premium Family card is present in the page evidence.
+            card_probe = result.get("target_card_probe", [])
+            exact_target_card_seen = any(
+                "premium family" in (card.get("heading", "") + " " + card.get("card_text", "")).casefold()
+                and "glamping" not in (card.get("heading", "") + " " + card.get("card_text", "")).casefold()
+                for card in card_probe
+            )
+            if exact_target_card_seen and "these dates are fully booked" in target_context:
                 result["target_stay_status"] = "FULLY_BOOKED_FOR_SELECTED_DATES"
-            elif "not marked available" in date_error.casefold():
-                result["target_stay_status"] = "ARRIVAL_DATE_NOT_AVAILABLE_IN_CALENDAR"
-            elif "show more prices" in target_context and "premium family" in target_context:
+            elif exact_target_card_seen and "show more prices" in target_context:
                 result["target_stay_status"] = "PRICE_OR_BOOKING_OPTION_VISIBLE_REQUIRES_CARD_MATCH"
             else:
                 result["target_stay_status"] = "NOT_VERIFIED"
+            result["exact_target_card_seen"] = exact_target_card_seen
+            if "not marked available" in date_error.casefold():
+                result["calendar_note"] = date_error
         result["result"] = "BOOKING_WIDGET_INSPECTED" if result["accommodation_found"] else "ACCOMMODATION_LABEL_NOT_FOUND"
     except Exception as exc:
         result.update({"result": "SOURCE_ERROR", "error": str(exc)[:300]})
@@ -634,10 +643,8 @@ def main():
         "availability": (
             "UNAVAILABLE_FOR_ALL_CANDIDATE_DATES"
             if len([o for o in observations if o.get("source") == "PiNCAMP / ADAC"
-                    and o.get("target_stay_status") == "FULLY_BOOKED_FOR_SELECTED_DATES"]) == len(PROFILE["arrival_dates"])
-            else "PARTIALLY_UNAVAILABLE"
-            if any(o.get("source") == "PiNCAMP / ADAC"
-                   and o.get("target_stay_status") == "FULLY_BOOKED_FOR_SELECTED_DATES" for o in observations)
+                    and o.get("target_stay_status") == "FULLY_BOOKED_FOR_SELECTED_DATES"
+                    and o.get("exact_target_card_seen") is True]) == len(PROFILE["arrival_dates"])
             else "NOT_VERIFIED"
         ),
         "prices": "NOT_VERIFIED",
