@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T00:00:59.240007+00:00",
+  "checked_at": "2026-12-27T00:03:56.107207+00:00",
   "status": "BOOKING_WIDGET_DISCOVERY",
   "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
   "search": {
@@ -5399,45 +5399,669 @@
         "calendar_markup": [
           {
             "tag": "DIV",
-            "role": null,
             "cls": "daterangepicker dropdown-menu ltr show-calendar openscenter linked",
-            "text": "Check-in / Check-out\nDecember 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+            "text": "Check-in / Check-out\nDecember 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31",
+            "html": "<div data-v-4f8eb193=\"\" class=\"daterangepicker dropdown-menu ltr show-calendar openscenter linked\"><div class=\"daterangepicker-controls\"><div class=\"buttons-holder\"><button id=\"search-widget-dates-controls-clear-btn\" type=\"button\" class=\"btn-clear\" style=\"display: none;\">\n                  Clear dates\n                </button> <button id=\"search-widget-dates-controls-close-btn\" type=\"button\" class=\"btn-close\"><svg width=\"16\" height=\"16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.547 8l4.828-4.781.984-.985c.141-.14.141-.375 0-.562L14.33.64C14.14.5 13.905.5 13.765.64L8 6.453 2.187.641C2.047.5 1.813.5 1.625.64L.594 1.67c-.14.188-.14.423 0 .563L6.406 8 .594 13.813c-.14.14-.14.374 0 .562l1.031 1.031c.188.14.422.14.563 0L8 9.594l4.781 4.828.985.984c.14.14.375.14.562 0l1.031-1.031c.141-.188.141-.422 0-.563L9.547 8z\" fill=\"#000\" fill-opacity=\".38\"></path></svg></button></div> <ul class=\"weekdays\"><li class=\"weekday\">\n                  Mo\n                </li><li class=\"weekday\">\n                  Tu\n                </li><li class=\"weekday\">\n                  We\n                </li><li class=\"weekday\">\n                  Th\n                </li><li class=\"weekday\">\n                  Fr\n                </li><li class=\"weekday\">\n                  Sa\n                </li><li class=\"weekday\">\n                  Su\n                </li></ul></div> <div class=\"daterangepicker__header\"><button id=\"search-widget-dates-header-clear-btn\" type=\"button\" class=\"btn-clear\" style=\"display: none;\">\n                Clear dates\n              </button> <div class=\"daterangepicker__dates-range initial-labels\"><span>Check-in</span>\n                /\n                <span>Check-out</span></div> <div class=\"daterangepicker__dates-info\"></div></div><div data-v-4f8eb193=\"\" class=\"calendars row no-gutters\"><!----><div data-v-4f8eb193=\"\" class=\"calendars-container\"><div data-v-4f8eb193=\"\" class=\"drp-calendar col left\"><!----><div data-v-4f8eb193=\"\" class=\"calendar-table\"><table data-v-aab6e828=\"\" data-v-4f8eb193=\"\" class=\"table-condensed\"><thead data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th><th data-v-aab6e828=\"\" colspan=\"5\" class=\"month\">December 2026</th><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th></tr></thead><tbody data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><!----><th data-v-aab6e828=\"\">Mo</th><th data-v-aab6e828=\"\">Tu</th><th data-v-aab6e828=\"\">We</th><th data-v-aab6e828=\"\">Th</th><th data-v-aab6e828=\"\">Fr</th><th data-v-aab6e828=\"\">Sa</th><th data-v-aab6e828=\"\">Su</th></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off disabled month-end\"> 30 </td><td data-v-aab6e828=\"\" class=\"disabled month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 2 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 3 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 4 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 5 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 6 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 7 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 8 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 9 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 10 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 11 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 12 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 13 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 14 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 15 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 16 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 17 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 18 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 19 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 20 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 21 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 22 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 23 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 24 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 25 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 26 </td><td data-v-aab6e828=\"\" class=\"weekend today disabled\"> 27 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 28 </td><td data-v-aab6e828=\"\" class=\"\"> 29 </td><td data-v-aab6e828=\"\" class=\"\"> 30 </td><td data-v-aab6e828=\"\" class=\"month-end\"> 31 </td><td data-v-aab6e828=\"\" class=\"off month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 2 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 3 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off\"> 4 </td><td data-v-aab6e828=\"\" class=\"off\"> 5 </td><td data-v-aab6e828=\"\" class=\"off\"> 6 </td><td data-v-aab6e828=\"\" class=\"off\"> 7 </td><td data-v-aab6e828=\"\" class=\"off\"> 8 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 9 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 10 </td></tr></tbody></table></div><!----></div><d"
           },
           {
             "tag": "DIV",
-            "role": null,
-            "cls": "calendars row no-gutters",
-            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
-          },
-          {
-            "tag": "DIV",
-            "role": null,
-            "cls": "calendars-container",
-            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31\t\n\nJanuary 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
-          },
-          {
-            "tag": "DIV",
-            "role": null,
             "cls": "drp-calendar col left",
-            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31"
+            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31",
+            "html": "<div data-v-4f8eb193=\"\" class=\"drp-calendar col left\"><!----><div data-v-4f8eb193=\"\" class=\"calendar-table\"><table data-v-aab6e828=\"\" data-v-4f8eb193=\"\" class=\"table-condensed\"><thead data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th><th data-v-aab6e828=\"\" colspan=\"5\" class=\"month\">December 2026</th><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th></tr></thead><tbody data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><!----><th data-v-aab6e828=\"\">Mo</th><th data-v-aab6e828=\"\">Tu</th><th data-v-aab6e828=\"\">We</th><th data-v-aab6e828=\"\">Th</th><th data-v-aab6e828=\"\">Fr</th><th data-v-aab6e828=\"\">Sa</th><th data-v-aab6e828=\"\">Su</th></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off disabled month-end\"> 30 </td><td data-v-aab6e828=\"\" class=\"disabled month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 2 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 3 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 4 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 5 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 6 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 7 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 8 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 9 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 10 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 11 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 12 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 13 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 14 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 15 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 16 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 17 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 18 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 19 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 20 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 21 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 22 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 23 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 24 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 25 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 26 </td><td data-v-aab6e828=\"\" class=\"weekend today disabled\"> 27 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 28 </td><td data-v-aab6e828=\"\" class=\"\"> 29 </td><td data-v-aab6e828=\"\" class=\"\"> 30 </td><td data-v-aab6e828=\"\" class=\"month-end\"> 31 </td><td data-v-aab6e828=\"\" class=\"off month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 2 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 3 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off\"> 4 </td><td data-v-aab6e828=\"\" class=\"off\"> 5 </td><td data-v-aab6e828=\"\" class=\"off\"> 6 </td><td data-v-aab6e828=\"\" class=\"off\"> 7 </td><td data-v-aab6e828=\"\" class=\"off\"> 8 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 9 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 10 </td></tr></tbody></table></div><!----></div>"
           },
           {
             "tag": "DIV",
-            "role": null,
             "cls": "calendar-table",
-            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31"
+            "text": "December 2026\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\t6\n7\t8\t9\t10\t11\t12\t13\n14\t15\t16\t17\t18\t19\t20\n21\t22\t23\t24\t25\t26\t27\n28\t29\t30\t31",
+            "html": "<div data-v-4f8eb193=\"\" class=\"calendar-table\"><table data-v-aab6e828=\"\" data-v-4f8eb193=\"\" class=\"table-condensed\"><thead data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th><th data-v-aab6e828=\"\" colspan=\"5\" class=\"month\">December 2026</th><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th></tr></thead><tbody data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><!----><th data-v-aab6e828=\"\">Mo</th><th data-v-aab6e828=\"\">Tu</th><th data-v-aab6e828=\"\">We</th><th data-v-aab6e828=\"\">Th</th><th data-v-aab6e828=\"\">Fr</th><th data-v-aab6e828=\"\">Sa</th><th data-v-aab6e828=\"\">Su</th></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off disabled month-end\"> 30 </td><td data-v-aab6e828=\"\" class=\"disabled month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 2 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 3 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 4 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 5 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 6 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 7 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 8 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 9 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 10 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 11 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 12 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 13 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 14 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 15 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 16 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 17 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 18 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 19 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 20 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"disabled\"> 21 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 22 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 23 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 24 </td><td data-v-aab6e828=\"\" class=\"disabled\"> 25 </td><td data-v-aab6e828=\"\" class=\"weekend disabled\"> 26 </td><td data-v-aab6e828=\"\" class=\"weekend today disabled\"> 27 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 28 </td><td data-v-aab6e828=\"\" class=\"\"> 29 </td><td data-v-aab6e828=\"\" class=\"\"> 30 </td><td data-v-aab6e828=\"\" class=\"month-end\"> 31 </td><td data-v-aab6e828=\"\" class=\"off month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 2 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 3 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off\"> 4 </td><td data-v-aab6e828=\"\" class=\"off\"> 5 </td><td data-v-aab6e828=\"\" class=\"off\"> 6 </td><td data-v-aab6e828=\"\" class=\"off\"> 7 </td><td data-v-aab6e828=\"\" class=\"off\"> 8 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 9 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 10 </td></tr></tbody></table></div>"
+          },
+          {
+            "tag": "TH",
+            "cls": "prev available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th>"
+          },
+          {
+            "tag": "TH",
+            "cls": "next available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th>"
           },
           {
             "tag": "DIV",
-            "role": null,
             "cls": "drp-calendar col right",
-            "text": "January 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+            "text": "January 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31",
+            "html": "<div data-v-4f8eb193=\"\" class=\"drp-calendar col right\"><!----><div data-v-4f8eb193=\"\" class=\"calendar-table\"><table data-v-aab6e828=\"\" data-v-4f8eb193=\"\" class=\"table-condensed\"><thead data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th><th data-v-aab6e828=\"\" colspan=\"5\" class=\"month\">January 2027</th><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th></tr></thead><tbody data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><!----><th data-v-aab6e828=\"\">Mo</th><th data-v-aab6e828=\"\">Tu</th><th data-v-aab6e828=\"\">We</th><th data-v-aab6e828=\"\">Th</th><th data-v-aab6e828=\"\">Fr</th><th data-v-aab6e828=\"\">Sa</th><th data-v-aab6e828=\"\">Su</th></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off\"> 28 </td><td data-v-aab6e828=\"\" class=\"off\"> 29 </td><td data-v-aab6e828=\"\" class=\"off\"> 30 </td><td data-v-aab6e828=\"\" class=\"off month-end\"> 31 </td><td data-v-aab6e828=\"\" class=\"month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 2 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 3 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 4 </td><td data-v-aab6e828=\"\" class=\"\"> 5 </td><td data-v-aab6e828=\"\" class=\"\"> 6 </td><td data-v-aab6e828=\"\" class=\"\"> 7 </td><td data-v-aab6e828=\"\" class=\"\"> 8 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 9 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 10 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 11 </td><td data-v-aab6e828=\"\" class=\"\"> 12 </td><td data-v-aab6e828=\"\" class=\"\"> 13 </td><td data-v-aab6e828=\"\" class=\"\"> 14 </td><td data-v-aab6e828=\"\" class=\"\"> 15 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 16 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 17 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 18 </td><td data-v-aab6e828=\"\" class=\"\"> 19 </td><td data-v-aab6e828=\"\" class=\"\"> 20 </td><td data-v-aab6e828=\"\" class=\"\"> 21 </td><td data-v-aab6e828=\"\" class=\"\"> 22 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 23 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 24 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 25 </td><td data-v-aab6e828=\"\" class=\"\"> 26 </td><td data-v-aab6e828=\"\" class=\"\"> 27 </td><td data-v-aab6e828=\"\" class=\"\"> 28 </td><td data-v-aab6e828=\"\" class=\"\"> 29 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 30 </td><td data-v-aab6e828=\"\" class=\"weekend month-end\"> 31 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"off\"> 2 </td><td data-v-aab6e828=\"\" class=\"off\"> 3 </td><td data-v-aab6e828=\"\" class=\"off\"> 4 </td><td data-v-aab6e828=\"\" class=\"off\"> 5 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 6 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 7 </td></tr></tbody></table></div><!----></div>"
           },
           {
             "tag": "DIV",
-            "role": null,
             "cls": "calendar-table",
-            "text": "January 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31"
+            "text": "January 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\n4\t5\t6\t7\t8\t9\t10\n11\t12\t13\t14\t15\t16\t17\n18\t19\t20\t21\t22\t23\t24\n25\t26\t27\t28\t29\t30\t31",
+            "html": "<div data-v-4f8eb193=\"\" class=\"calendar-table\"><table data-v-aab6e828=\"\" data-v-4f8eb193=\"\" class=\"table-condensed\"><thead data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th><th data-v-aab6e828=\"\" colspan=\"5\" class=\"month\">January 2027</th><th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th></tr></thead><tbody data-v-aab6e828=\"\"><tr data-v-aab6e828=\"\"><!----><th data-v-aab6e828=\"\">Mo</th><th data-v-aab6e828=\"\">Tu</th><th data-v-aab6e828=\"\">We</th><th data-v-aab6e828=\"\">Th</th><th data-v-aab6e828=\"\">Fr</th><th data-v-aab6e828=\"\">Sa</th><th data-v-aab6e828=\"\">Su</th></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off\"> 28 </td><td data-v-aab6e828=\"\" class=\"off\"> 29 </td><td data-v-aab6e828=\"\" class=\"off\"> 30 </td><td data-v-aab6e828=\"\" class=\"off month-end\"> 31 </td><td data-v-aab6e828=\"\" class=\"month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 2 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 3 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 4 </td><td data-v-aab6e828=\"\" class=\"\"> 5 </td><td data-v-aab6e828=\"\" class=\"\"> 6 </td><td data-v-aab6e828=\"\" class=\"\"> 7 </td><td data-v-aab6e828=\"\" class=\"\"> 8 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 9 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 10 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 11 </td><td data-v-aab6e828=\"\" class=\"\"> 12 </td><td data-v-aab6e828=\"\" class=\"\"> 13 </td><td data-v-aab6e828=\"\" class=\"\"> 14 </td><td data-v-aab6e828=\"\" class=\"\"> 15 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 16 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 17 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 18 </td><td data-v-aab6e828=\"\" class=\"\"> 19 </td><td data-v-aab6e828=\"\" class=\"\"> 20 </td><td data-v-aab6e828=\"\" class=\"\"> 21 </td><td data-v-aab6e828=\"\" class=\"\"> 22 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 23 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 24 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"\"> 25 </td><td data-v-aab6e828=\"\" class=\"\"> 26 </td><td data-v-aab6e828=\"\" class=\"\"> 27 </td><td data-v-aab6e828=\"\" class=\"\"> 28 </td><td data-v-aab6e828=\"\" class=\"\"> 29 </td><td data-v-aab6e828=\"\" class=\"weekend\"> 30 </td><td data-v-aab6e828=\"\" class=\"weekend month-end\"> 31 </td></tr><tr data-v-aab6e828=\"\"><!----><td data-v-aab6e828=\"\" class=\"off month-start\"> 1 </td><td data-v-aab6e828=\"\" class=\"off\"> 2 </td><td data-v-aab6e828=\"\" class=\"off\"> 3 </td><td data-v-aab6e828=\"\" class=\"off\"> 4 </td><td data-v-aab6e828=\"\" class=\"off\"> 5 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 6 </td><td data-v-aab6e828=\"\" class=\"off weekend\"> 7 </td></tr></tbody></table></div>"
+          },
+          {
+            "tag": "TH",
+            "cls": "prev available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th>"
+          },
+          {
+            "tag": "TH",
+            "cls": "next available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th>"
+          }
+        ],
+        "calendar_day_cells": [
+          {
+            "text": "",
+            "cls": "off disabled month-end",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off disabled month-end\"> 30 </td>"
+          },
+          {
+            "text": "1",
+            "cls": "disabled month-start",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled month-start\"> 1 </td>"
+          },
+          {
+            "text": "2",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 2 </td>"
+          },
+          {
+            "text": "3",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 3 </td>"
+          },
+          {
+            "text": "4",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 4 </td>"
+          },
+          {
+            "text": "5",
+            "cls": "weekend disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend disabled\"> 5 </td>"
+          },
+          {
+            "text": "6",
+            "cls": "weekend disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend disabled\"> 6 </td>"
+          },
+          {
+            "text": "7",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 7 </td>"
+          },
+          {
+            "text": "8",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 8 </td>"
+          },
+          {
+            "text": "9",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 9 </td>"
+          },
+          {
+            "text": "10",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 10 </td>"
+          },
+          {
+            "text": "11",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 11 </td>"
+          },
+          {
+            "text": "12",
+            "cls": "weekend disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend disabled\"> 12 </td>"
+          },
+          {
+            "text": "13",
+            "cls": "weekend disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend disabled\"> 13 </td>"
+          },
+          {
+            "text": "14",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 14 </td>"
+          },
+          {
+            "text": "15",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 15 </td>"
+          },
+          {
+            "text": "16",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 16 </td>"
+          },
+          {
+            "text": "17",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 17 </td>"
+          },
+          {
+            "text": "18",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 18 </td>"
+          },
+          {
+            "text": "19",
+            "cls": "weekend disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend disabled\"> 19 </td>"
+          },
+          {
+            "text": "20",
+            "cls": "weekend disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend disabled\"> 20 </td>"
+          },
+          {
+            "text": "21",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 21 </td>"
+          },
+          {
+            "text": "22",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 22 </td>"
+          },
+          {
+            "text": "23",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 23 </td>"
+          },
+          {
+            "text": "24",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 24 </td>"
+          },
+          {
+            "text": "25",
+            "cls": "disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"disabled\"> 25 </td>"
+          },
+          {
+            "text": "26",
+            "cls": "weekend disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend disabled\"> 26 </td>"
+          },
+          {
+            "text": "27",
+            "cls": "weekend today disabled",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend today disabled\"> 27 </td>"
+          },
+          {
+            "text": "28",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 28 </td>"
+          },
+          {
+            "text": "29",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 29 </td>"
+          },
+          {
+            "text": "30",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 30 </td>"
+          },
+          {
+            "text": "31",
+            "cls": "month-end",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"month-end\"> 31 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off month-start",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off month-start\"> 1 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off weekend\"> 2 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off weekend\"> 3 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 4 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 5 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 6 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 7 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 8 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off weekend\"> 9 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off weekend\"> 10 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 28 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 29 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 30 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off month-end",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off month-end\"> 31 </td>"
+          },
+          {
+            "text": "1",
+            "cls": "month-start",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"month-start\"> 1 </td>"
+          },
+          {
+            "text": "2",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 2 </td>"
+          },
+          {
+            "text": "3",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 3 </td>"
+          },
+          {
+            "text": "4",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 4 </td>"
+          },
+          {
+            "text": "5",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 5 </td>"
+          },
+          {
+            "text": "6",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 6 </td>"
+          },
+          {
+            "text": "7",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 7 </td>"
+          },
+          {
+            "text": "8",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 8 </td>"
+          },
+          {
+            "text": "9",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 9 </td>"
+          },
+          {
+            "text": "10",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 10 </td>"
+          },
+          {
+            "text": "11",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 11 </td>"
+          },
+          {
+            "text": "12",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 12 </td>"
+          },
+          {
+            "text": "13",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 13 </td>"
+          },
+          {
+            "text": "14",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 14 </td>"
+          },
+          {
+            "text": "15",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 15 </td>"
+          },
+          {
+            "text": "16",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 16 </td>"
+          },
+          {
+            "text": "17",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 17 </td>"
+          },
+          {
+            "text": "18",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 18 </td>"
+          },
+          {
+            "text": "19",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 19 </td>"
+          },
+          {
+            "text": "20",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 20 </td>"
+          },
+          {
+            "text": "21",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 21 </td>"
+          },
+          {
+            "text": "22",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 22 </td>"
+          },
+          {
+            "text": "23",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 23 </td>"
+          },
+          {
+            "text": "24",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 24 </td>"
+          },
+          {
+            "text": "25",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 25 </td>"
+          },
+          {
+            "text": "26",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 26 </td>"
+          },
+          {
+            "text": "27",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 27 </td>"
+          },
+          {
+            "text": "28",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 28 </td>"
+          },
+          {
+            "text": "29",
+            "cls": "",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"\"> 29 </td>"
+          },
+          {
+            "text": "30",
+            "cls": "weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend\"> 30 </td>"
+          },
+          {
+            "text": "31",
+            "cls": "weekend month-end",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"weekend month-end\"> 31 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off month-start",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off month-start\"> 1 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 2 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 3 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 4 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off\"> 5 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off weekend\"> 6 </td>"
+          },
+          {
+            "text": "",
+            "cls": "off weekend",
+            "title": null,
+            "aria": null,
+            "html": "<td data-v-aab6e828=\"\" class=\"off weekend\"> 7 </td>"
+          }
+        ],
+        "calendar_nav": [
+          {
+            "cls": "prev available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th>"
+          },
+          {
+            "cls": "next available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th>"
+          },
+          {
+            "cls": "prev available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"prev available\"><span data-v-aab6e828=\"\"></span></th>"
+          },
+          {
+            "cls": "next available",
+            "text": "",
+            "html": "<th data-v-aab6e828=\"\" tabindex=\"0\" class=\"next available\"><span data-v-aab6e828=\"\"></span></th>"
           }
         ]
       },
