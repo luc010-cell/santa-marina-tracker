@@ -620,7 +620,12 @@ def main():
         ],
         "observations": observations,
         "european_market_probe": market_probe,
-        "availability": "NOT_VERIFIED",
+        "availability": (
+            "UNAVAILABLE_FOR_ALL_CANDIDATE_DATES"
+            if len([o for o in observations if o.get("source") == "PiNCAMP / ADAC"
+                    and o.get("target_stay_status") == "FULLY_BOOKED_FOR_SELECTED_DATES"]) == len(PROFILE["arrival_dates"])
+            else "NOT_VERIFIED"
+        ),
         "prices": "NOT_VERIFIED",
         "european_market_comparison": "NOT_VERIFIED",
         "alerts": "NOT_CONFIGURED",
