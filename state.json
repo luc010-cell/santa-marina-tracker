@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T00:07:06.476694+00:00",
+  "checked_at": "2026-12-27T00:09:38.852234+00:00",
   "status": "BOOKING_WIDGET_DISCOVERY",
   "message": "Public booking widgets inspected. No availability or prices are claimed until the date-selection flow is verified.",
   "search": {
@@ -6065,8 +6065,148 @@
           }
         ]
       },
-      "date_selection_probe_error": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\".daterangepicker .drp-calendar.left .next\")\n    - locator resolved to <th tabindex=\"0\" data-v-aab6e828=\"\" class=\"next available\">…</th>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying cli",
-      "guest_age_probe_error": "Locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator(\"#search-widget-children-increment-btn\")\n    - locator resolved to <button type=\"button\" class=\"btn-increment\" id=\"search-widget-children-increment-btn\">…</button>\n  - attempti",
+      "calendar_after_navigation": "Check-in / Check-out\nYou'll find more availability in August if you book Saturday to Saturday or Sunday to Sunday\n\tAugust 2027\t\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\n2\t3\t4\t5\t6\t7\t8\n9\t10\t11\t12\t13\t14\t15\n16\t17\t18\t19\t20\t21\t22\n23\t24\t25\t26\t27\t28\t29\n30\t31\t\nSeptember 2027\t\n\nMo\tTu\tWe\tTh\tFr\tSa\tSu\n1\t2\t3\t4\t5\n6\t7\t8\t9\t10\t11\t12\n13\t14\t15\t16\t17\t18\t19\n20\t21\t22\t23\t24\t25\t26\n27\t28\t29\t30\t\n",
+      "date_selection_probe_error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator(\".daterangepicker .drp-calendar.left td\").filter(has_text=re.compile(r\"^\\s*9\\s*$\")).first\n    - locator resolved to <td class=\"\" data-v-aab6e828=\"\"> 9 </td>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, e",
+      "guest_age_probe": {
+        "widget_text": "Sign Up\nHoliday extras\nWho are we?\nMy booking\nCampsitedCampsites in CroatiaCampsites in Istria CountySanta Marina Boutique Camping\n Santa Marina 12, 52465, Istria, Croatia | ISTRIA COUNTY\nVIEW ON THE MAP\nSanta Marina Boutique Camping\nPhotos\nAccommodation\nInformation, services and facilities\nLocation\nFrom\n€35\nper night\nAdd dates\n1/19\n+14 Photos\n€35\n3D map\nWater park\nSea access\nWifi\nPets allowed\nKids club\nRestaurant\nFood store\nTake-away\nSwimming pool\nCampsite description: Choose Boutique Camping Santa Marina and spend an unforgettable 5* holiday on fully equipped pitches in the shade of a pine tree forest, in superbly arranged new mobile homes and luxurious glamping tents. Read more\nYOUR DATES\nCheck-in\nCheck-out\nNUMBER OF GUESTS\n2 Adults\n2 Children\nACCOMMODATION TYPE\nRent on-site\nmobile home, chalet...\nPitch\nTent, camper-van...\nCHECK AVAILABILITY\nPhotos\nAccommodation\nInformation, services and facilities\nLocation\n8 accommodations matching your selection\nShow accommodations with:\nList view\nGrid view\nWifi\n(0)\nTV\n(0)\nAircon\n(8)\nPets allowed\n(0)\nSort by \n1/7\nRental \n(Mobile home Premium Suite - 20m² - 1 bedroom)\nSIZE\n32 m²\nBEDROOMS\nSLEEPS\n2\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €45 per night\nAdd dates\n1/7\nRental \n(Premium Glamping tent 2 bedrooms - 24m²)\nSIZE\n34 m²\nBEDROOMS\n2\nSLEEPS\n5\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €48 per night\nAdd dates\n1/7\nRental \n(Mobile-home Premium Comfort - 34m² - 2 bedrooms)\nSIZE\n59 m²\nBEDROOMS\n2\nSLEEPS\n6\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €50 per night\nAdd dates\n1/8\nRental \n(Premium Glamping tent with 3 bedrooms - 34m²)\nSIZE\n41 m²\nBEDROOMS\n3\nSLEEPS\n6\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioning\n+ more details\nInsurance available\nFrom €56 per night\nAdd dates\n1/9\nRental \n(Mobile-home Prestige families - 34m² - 3 bedrooms)\nSIZE\nBEDROOMS\n3\nSLEEPS\n6\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nAir conditioning\n+ more details\nInsurance available\nFrom €65 per night\nAdd dates\n1/7\nRental \n(Mobil home Premium Family - 39m² - 2 bedrooms)\nSIZE\n64 m²\nBEDROOMS\n2\nSLEEPS\n5\nBATHROOMS\n1\nTERRACE\n1\nPETS\nNo\nIncluded in this mobile-home/chalet\nEquipped kitchen\nAir conditioni",
+        "guest_controls": [
+          {
+            "tag": "DIV",
+            "id": "search-widget-children-input",
+            "name": "",
+            "type": "",
+            "value": "",
+            "text": "2 Children",
+            "placeholder": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "search-widget-children-decrement-btn",
+            "name": "",
+            "type": "button",
+            "value": "",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "BUTTON",
+            "id": "search-widget-children-increment-btn",
+            "name": "",
+            "type": "button",
+            "value": "",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "DIV",
+            "id": "search-widget-children-ages-input-0",
+            "name": "",
+            "type": "",
+            "value": "",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "",
+            "name": "",
+            "type": "search",
+            "value": "",
+            "text": "",
+            "placeholder": "Age"
+          },
+          {
+            "tag": "DIV",
+            "id": "search-widget-children-ages-input-1",
+            "name": "",
+            "type": "",
+            "value": "",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "",
+            "name": "",
+            "type": "search",
+            "value": "",
+            "text": "",
+            "placeholder": "Age"
+          },
+          {
+            "tag": "INPUT",
+            "id": "search-widget-accommodation-type-input",
+            "name": "",
+            "type": "radio",
+            "value": "accommodation",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "search-widget-pitch-type-input",
+            "name": "",
+            "type": "radio",
+            "value": "pitch",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-wifi-checkbox",
+            "name": "",
+            "type": "checkbox",
+            "value": "on",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-tv-checkbox",
+            "name": "",
+            "type": "checkbox",
+            "value": "on",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-aircon-checkbox",
+            "name": "",
+            "type": "checkbox",
+            "value": "on",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "accommodations-filters-pets_allowed-checkbox",
+            "name": "",
+            "type": "checkbox",
+            "value": "on",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "",
+            "name": "",
+            "type": "search",
+            "value": "",
+            "text": "",
+            "placeholder": ""
+          },
+          {
+            "tag": "INPUT",
+            "id": "",
+            "name": "signup_email",
+            "type": "email",
+            "value": "",
+            "text": "",
+            "placeholder": "Your email address"
+          }
+        ]
+      },
       "result": "BOOKING_WIDGET_INSPECTED"
     }
   ],
