@@ -25,6 +25,8 @@ SOURCES = [
      "labels": ["Mobil home Premium Family", "Premium Family"]},
     {"name": "LuxCamp", "url": "https://lux-camp.pl/chorwacja/istria/camping-santa-marina-boutique",
      "labels": ["Premium Family"]},
+    {"name": "DirectBooking.ro", "url": "https://croatia.directbooking.ro/cazare-boutique-camping-santa-marina-istria-oferta-rezervare-sejur-3264606.aspx",
+     "labels": ["Premium Family", "4+1"]},
 ]
 
 def inspect_page(browser, source, arrival_date=None):
@@ -70,6 +72,52 @@ def inspect_page(browser, source, arrival_date=None):
           fields:[...f.querySelectorAll('input,select,button')].map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',value:e.value||'',placeholder:e.placeholder||''}))
         }))""")
         result["booking_iframes"] = page.locator("iframe").evaluate_all("els => els.map(e => e.src).filter(Boolean)")
+        if source["name"] == "PiNCAMP / ADAC":
+            # Find the exact Premium Family (4+1) rental card and inspect its
+            # date-picker entry point. Never infer a quote from generic prices.
+            result["target_card_probe"] = page.locator("body").evaluate("""body => {
+              const nodes=[...body.querySelectorAll('h1,h2,h3,h4,[role=heading]')];
+              const matches=nodes.filter(e=>/premium\\s+family/i.test((e.innerText||'').trim()));
+              return matches.map(e=>{
+                let node=e, card=null;
+                for(let i=0;i<8&&node;i++,node=node.parentElement){
+                  const text=(node.innerText||'').trim().replace(/\\s+/g,' ');
+                  if(/select dates|choose your travel dates/i.test(text) && text.length<5000){card=node;break;}
+                }
+                return {heading:(e.innerText||'').trim(),card_text:(card?.innerText||'').trim().replace(/\\s+/g,' ').slice(0,2500),
+                  buttons:card?[...card.querySelectorAll('button,a')].map(b=>({text:(b.innerText||b.getAttribute('aria-label')||'').trim(),aria:b.getAttribute('aria-label')||'',href:b.href||null})):[]};
+              });
+            }""")
+            try:
+                # Click the date selector belonging to the exact target card only.
+                clicked = page.evaluate("""() => {
+                  const nodes=[...document.querySelectorAll('h1,h2,h3,h4,[role=heading]')];
+                  const heading=nodes.find(e=>/premium\\s+family/i.test((e.innerText||'').trim()));
+                  if(!heading)return {clicked:false,reason:'target heading not found'};
+                  let node=heading, card=null;
+                  for(let i=0;i<8&&node;i++,node=node.parentElement){
+                    const t=(node.innerText||'').trim();
+                    if(/select dates|choose your travel dates/i.test(t)&&t.length<5000){card=node;break;}
+                  }
+                  if(!card)return {clicked:false,reason:'target card/date button not found'};
+                  const button=[...card.querySelectorAll('button')].find(b=>/select dates|view prices/i.test((b.innerText||'').trim()));
+                  if(!button)return {clicked:false,reason:'date button not found in target card'};
+                  button.click(); return {clicked:true,button:(button.innerText||'').trim()};
+                }""")
+                page.wait_for_timeout(1800)
+                result["date_picker_probe"] = {
+                  "click":clicked,
+                  "dialog_text":page.locator('[role=dialog], [aria-modal=true]').evaluate_all("els=>els.map(e=>(e.innerText||'').trim().slice(0,5000))"),
+                  "visible_fields":page.locator('input,select,button,[role=combobox]').evaluate_all("""els=>els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({tag:e.tagName,text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',placeholder:e.placeholder||'',aria:e.getAttribute('aria-label')||''})).slice(-100)"""),
+                  "body_excerpt":page.locator('body').inner_text()[-7000:]
+                }
+            except Exception as probe_exc:
+                result["date_picker_probe_error"]=str(probe_exc)[:300]
+        if source["name"] == "DirectBooking.ro":
+            result["booking_form_probe"] = {
+              "visible_fields":page.locator('input,select,button').evaluate_all("""els=>els.map(e=>({tag:e.tagName,text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,120),id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',placeholder:e.placeholder||'',options:e.tagName==='SELECT'?[...e.options].map(o=>({text:o.text,value:o.value})).slice(0,50):[]})).slice(0,150)"""),
+              "body_excerpt":page.locator('body').inner_text().slice(0,9000)
+            }
         if source["name"] == "LuxCamp":
             # Listing-only probe: capture the exact Premium Family card and
             # its displayed default dates/price, without treating that as a
