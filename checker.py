@@ -99,6 +99,34 @@ def inspect_page(browser, source):
                       cls:String(e.className),text:(e.innerText||'').trim(),html:e.outerHTML.slice(0,1000)
                     }))""")
                 }
+                # Probe the requested stay: move linked calendars to Aug/Sep 2027.
+                try:
+                    for _ in range(8):
+                        page.locator(".daterangepicker .drp-calendar.left .next").click(timeout=3000)
+                        page.wait_for_timeout(120)
+                    result["calendar_after_navigation"] = page.locator(".daterangepicker").inner_text(timeout=5000)[:2500]
+                    import re
+                    page.locator(".daterangepicker .drp-calendar.left td").filter(has_text=re.compile(r"^\s*9\s*$")).first.click(timeout=5000)
+                    page.wait_for_timeout(250)
+                    page.locator(".daterangepicker .drp-calendar.right td").filter(has_text=re.compile(r"^\s*26\s*$")).first.click(timeout=5000)
+                    page.wait_for_timeout(800)
+                    result["selected_dates_probe"] = {
+                      "date_fields": page.locator("#search-widget-date-start-input, #search-widget-date-finish-input").evaluate_all("els => els.map(e=>({id:e.id,text:(e.innerText||'').trim(),value:e.value||''}))"),
+                      "widget_text": page.locator("body").inner_text()[:2500]
+                    }
+                except Exception as date_exc:
+                    result["date_selection_probe_error"] = str(date_exc)[:350]
+                # Increase children to two and inspect any age selectors.
+                try:
+                    for _ in range(2):
+                        page.locator("#search-widget-children-increment-btn").click(timeout=3000)
+                        page.wait_for_timeout(250)
+                    result["guest_age_probe"] = {
+                      "widget_text": page.locator("body").inner_text()[:2500],
+                      "guest_controls": page.locator('[id*="child"], [name*="child"], input, select').evaluate_all("""els => els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).map(e=>({tag:e.tagName,id:e.id||'',name:e.name||'',type:e.type||'',value:e.value||'',text:(e.innerText||'').trim().slice(0,80),placeholder:e.placeholder||''})).slice(0,100)""")
+                    }
+                except Exception as guest_exc:
+                    result["guest_age_probe_error"] = str(guest_exc)[:250]
             except Exception as exc:
                 result["calendar_inspection_error"] = str(exc)[:250]
         result["result"] = "BOOKING_WIDGET_INSPECTED" if result["accommodation_found"] else "ACCOMMODATION_LABEL_NOT_FOUND"
