@@ -645,6 +645,10 @@ def main():
             if len([o for o in observations if o.get("source") == "PiNCAMP / ADAC"
                     and o.get("target_stay_status") == "FULLY_BOOKED_FOR_SELECTED_DATES"
                     and o.get("exact_target_card_seen") is True]) == len(PROFILE["arrival_dates"])
+            else "PARTIALLY_UNAVAILABLE"
+            if any(o.get("source") == "PiNCAMP / ADAC"
+                   and o.get("target_stay_status") == "FULLY_BOOKED_FOR_SELECTED_DATES"
+                   and o.get("exact_target_card_seen") is True for o in observations)
             else "NOT_VERIFIED"
         ),
         "prices": "NOT_VERIFIED",
