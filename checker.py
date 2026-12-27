@@ -426,7 +426,7 @@ def inspect_locale_markets(browser):
     """Probe Campsited language-market routes using one identical 14-night stay."""
     import re
     from urllib.parse import urlencode
-    base_path = "/campsites-croatia/istria-county/santa-marina-boutique-camping"
+    base_path = "/campsites-croatia/istria/santa-marina-boutique-camping"
     arrival, departure = "2027-08-12", PROFILE["departure"]
     query = urlencode([
         ("accommodationType", "accommodation"), ("numOfAdults", "2"),
