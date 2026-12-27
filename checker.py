@@ -27,7 +27,7 @@ SOURCES = [
      "labels": ["Premium Family"]},
     {"name": "DirectBooking.ro", "url": "https://croatia.directbooking.ro/cazare-boutique-camping-santa-marina-istria-oferta-rezervare-sejur-3264606.aspx",
      "labels": ["Premium Family", "4+1"]},
-    {"name": "Official booking engine (PHOBS)", "url": "https://book.santamarina-camping.com/book.php?checkin={checkin}&checkout={checkout}&companyid=498&crcid=cc8e7f02b4a21d32ba6233d73bf51ebf&ibelang=en&page=cross_selling",
+    {"name": "Official Santa Marina reservation form", "url": "https://www.santamarina-camping.com/booking-request",
      "labels": ["Premium Family", "Premium Family (4+1)"]},
 ]
 
@@ -75,7 +75,7 @@ def inspect_page(browser, source, arrival_date=None):
         })).filter(x => x.text || x.name || x.id || x.href).slice(0,160)""")
         result["forms"] = page.locator("form").evaluate_all("""els => els.map(f => ({
           action:f.action, method:f.method,
-          fields:[...f.querySelectorAll('input,select,button')].map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',value:e.value||'',placeholder:e.placeholder||''}))
+          fields:[...f.querySelectorAll('input,select,button')].map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',value:e.value||'',placeholder:e.placeholder||'',options:e.tagName==='SELECT'?[...e.options].map(o=>({text:(o.textContent||'').trim(),value:o.value})):[]}))
         }))""")
         result["booking_iframes"] = page.locator("iframe").evaluate_all("els => els.map(e => e.src).filter(Boolean)")
         if source["name"] == "PiNCAMP / ADAC":
