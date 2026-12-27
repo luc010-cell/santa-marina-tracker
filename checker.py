@@ -698,7 +698,7 @@ def send_resend_alerts(previous, current):
         "from": "Santa Marina Tracker <onboarding@resend.dev>",
         "to": [recipient],
         "subject": "Santa Marina: nieuwe beschikbaarheid of lagere prijs",
-        "text": "\\n".join(lines),
+        "text": "\n".join(lines),
     }
     request = urllib.request.Request(
         "https://api.resend.com/emails",
