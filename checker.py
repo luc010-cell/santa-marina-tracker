@@ -204,7 +204,7 @@ def inspect_page(browser, source, arrival_date=None):
                           });
                         }""")
                         selection_probe['post_apply_booking_controls'] = page.locator('button,a,[role=button]').evaluate_all("""els=>els.filter(e=>/book|select|availability|price|date/i.test((e.innerText||e.getAttribute('aria-label')||'').trim())).map(e=>({tag:e.tagName,text:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,100),href:e.href||null,disabled:!!e.disabled})).slice(0,80)""")
-                        selection_probe['post_apply_target_text_matches'] = page.locator('body').evaluate(```body => {
+                        selection_probe['post_apply_target_text_matches'] = page.locator('body').evaluate("""body => {
                           const norm=s=>(s||'').replace(/\\s+/g,' ').trim();
                           const els=[...body.querySelectorAll('body *')].filter(e=>{
                             const t=norm(e.innerText);
@@ -214,14 +214,14 @@ def inspect_page(browser, source, arrival_date=None):
                             .slice(0,20).map(e=>({tag:e.tagName,cls:String(e.className||'').slice(0,140),
                               text:norm(e.innerText).slice(0,3000),
                               buttons:[...e.querySelectorAll('button,a')].map(b=>({text:norm(b.innerText||b.getAttribute('aria-label')),href:b.href||null,disabled:!!b.disabled}))}));
-                        }```);
-                        selection_probe['post_apply_body_matches'] = page.locator('body').evaluate(```body => {
+                        }""");
+                        selection_probe['post_apply_body_matches'] = page.locator('body').evaluate("""body => {
                           const t=(body.innerText||'').replace(/\\s+/g,' ');
                           const out=[]; let pos=-1;
                           while((pos=t.toLowerCase().indexOf('premium family',pos+1))>=0 && out.length<12)
                             out.push(t.slice(Math.max(0,pos-250),Math.min(t.length,pos+1300)));
                           return out;
-                        }```);
+                        }""");
                         selection_probe['post_apply_network_probe'] = network_probe.slice(-30);
                 except Exception as selection_error:
                     selection_probe['error'] = str(selection_error)[:500]
