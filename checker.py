@@ -23,6 +23,8 @@ SOURCES = [
      "labels": ["Premium Familie (4+1)", "Premium Family (4+1)"]},
     {"name": "Campsited", "url": "https://www.campsited.com/en/campsites-croatia/istria/santa-marina-boutique-camping",
      "labels": ["Mobil home Premium Family", "Premium Family"]},
+    {"name": "LuxCamp", "url": "https://lux-camp.pl/chorwacja/istria/camping-santa-marina-boutique",
+     "labels": ["Premium Family"]},
 ]
 
 def inspect_page(browser, source, arrival_date=None):
@@ -68,6 +70,21 @@ def inspect_page(browser, source, arrival_date=None):
           fields:[...f.querySelectorAll('input,select,button')].map(e=>({tag:e.tagName,type:e.type||'',name:e.name||'',id:e.id||'',value:e.value||'',placeholder:e.placeholder||''}))
         }))""")
         result["booking_iframes"] = page.locator("iframe").evaluate_all("els => els.map(e => e.src).filter(Boolean)")
+        if source["name"] == "LuxCamp":
+            # Listing-only probe: capture the exact Premium Family card and
+            # its displayed default dates/price, without treating that as a
+            # match for the user's requested stay.
+            result["target_card_probe"] = page.locator("h1,h2,h3,h4").evaluate_all("""els => els
+              .filter(e => /premium\\s+family/i.test((e.innerText||'').trim()))
+              .map(e => {
+                let node=e, ancestors=[];
+                for(let i=0;i<6&&node;i++,node=node.parentElement){
+                  const text=(node.innerText||'').trim().replace(/\\s+/g,' ');
+                  if(text.length>20) ancestors.push({level:i,tag:node.tagName,className:typeof node.className==='string'?node.className.slice(0,180):'',text:text.slice(0,2200)});
+                }
+                return {heading:(e.innerText||'').trim(),ancestors};
+              })""")
+            result["listing_only_warning"] = "Default listing dates/occupancy are not the requested stay; never use its price as a matching quote."
         result["network_probe"] = network_probe[:100]
         if source["name"] == "Campsited":
             # Inspect the loaded booking-widget JavaScript for the age selector's
