@@ -3,6 +3,7 @@ Uses a real browser to inspect public booking widgets. It does not book,
 submit personal data, or infer availability from accommodation listings.
 """
 import json
+import re
 from datetime import date, datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -34,6 +35,37 @@ SOURCES = [
     {"name": "Allcamps", "url": "https://www.allcamps.nl/camping/kroatie/istrie/camping-santa-marina-boutique",
      "labels": ["Premium Family"]},
 ]
+
+def months_until(target, today=None):
+    """Aantal keer 'volgende maand' klikken vanaf de huidige maand."""
+    today = today or date.today()
+    t = date.fromisoformat(target)
+    return max(0, (t.year - today.year) * 12 + t.month - today.month)
+
+
+def parse_campsited_target(body, arrival, departure):
+    """Zoek de Premium Family in de zoekresultaten van Campsited.
+
+    Geeft de totaalprijs in EUR terug, of None als de accommodatie niet
+    met exact deze data en bezetting wordt aangeboden.
+    """
+    a, d = date.fromisoformat(arrival), date.fromisoformat(departure)
+    nights = f"({(d - a).days} nights)"
+    parts = re.split(r"matching your selection", body, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    for block in re.split(r"\bRental\b", parts[1])[1:]:
+        name = re.match(r"\s*\(([^\n]*)\)", block)
+        if not name or not re.search(r"premium\s+famil", name[1], re.I) or "glamping" in name[1].lower():
+            continue
+        offer = block.split("Book now")
+        if len(offer) < 2 or nights not in offer[0] or "2 adults, 2 children" not in offer[0]:
+            continue
+        price = re.findall(r"€\s?([0-9][0-9,]*)", offer[0])
+        if price:
+            return float(price[-1].replace(",", ""))
+    return None
+
 
 def inspect_page(browser, source, arrival_date=None):
     arrival_date = arrival_date or PROFILE["arrival_dates"][0]
@@ -117,7 +149,7 @@ def inspect_page(browser, source, arrival_date=None):
                 page.wait_for_timeout(1200)
                 # The modal initially opens on Dec 2026; advance to Aug 2027.
                 month_steps=[]
-                for _ in range(8):
+                for _ in range(months_until(arrival_date)):
                     nxt=page.locator('button[name="next-month"]')
                     if nxt.count()==0: break
                     nxt.first.click()
@@ -358,11 +390,10 @@ def inspect_page(browser, source, arrival_date=None):
                 }
                 # Probe the requested stay: move linked calendars to Aug/Sep 2027.
                 try:
-                    for _ in range(8):
+                    for _ in range(months_until(arrival_date)):
                         page.locator(".daterangepicker .drp-calendar.left .next").evaluate("(el) => el.click()")
                         page.wait_for_timeout(120)
                     result["calendar_after_navigation"] = page.locator(".daterangepicker").inner_text(timeout=5000)[:2500]
-                    import re
                     page.locator(".daterangepicker .drp-calendar.left td").filter(has_text=re.compile(rf"^\s*{arrival_day}\s*$")).first.evaluate("(el) => el.click()")
                     page.wait_for_timeout(250)
                     page.locator(".daterangepicker .drp-calendar.left td:not(.off):not(.disabled)").filter(has_text=re.compile(r"^\s*26\s*$")).first.evaluate("(el) => el.click()")
@@ -493,21 +524,17 @@ def inspect_page(browser, source, arrival_date=None):
                         page.locator("#search-widget-submit-btn").evaluate("(el) => el.click()")
                         page.wait_for_timeout(5000)
                         result["availability_search_result"] = {"url": page.url, "body_text": page.locator("body").inner_text()[:12000]}
-                        result["matching_accommodation_cards"] = page.locator('[id^="accommodation-"][id$="-submit-btn"]').evaluate_all("""buttons => buttons.map(button => {
-                          let node = button, ancestors = [];
-                          for (let i=0; i<10 && node; i++, node=node.parentElement) {
-                            const text = (node.innerText || '').trim().replace(/\s+/g, ' ');
-                            ancestors.push({
-                              level:i, tag:node.tagName, id:node.id||'',
-                              className:typeof node.className==='string'?node.className.slice(0,240):'',
-                              text:text.slice(0,2600),
-                              headings:[...node.querySelectorAll('h1,h2,h3,h4,[class*=title],[class*=name]')].map(e=>(e.innerText||'').trim()).filter(Boolean).slice(0,12)
-                            });
-                          }
-                          return {button_id:button.id, card_text:ancestors.map(x=>x.text).join(' || '), ancestors};
-                        })""")
-                        target_cards = [card for card in result["matching_accommodation_cards"] if "premium family" in card["card_text"].casefold() and "glamping" not in card["card_text"].casefold()]
-                        result["target_accommodation_result"] = {"target_label":"Mobil home Premium Family", "found_in_search_results":bool(target_cards), "cards":target_cards}
+                        price = parse_campsited_target(
+                            page.locator("body").inner_text(), arrival_date, PROFILE["departure"])
+                        if price is not None:
+                            result.update({
+                                "url": page.url,
+                                "exact_target_card_seen": True,
+                                "exact_dates_verified": True,
+                                "exact_occupancy_verified": True,
+                                "target_stay_status": "AVAILABLE_FOR_SELECTED_DATES",
+                                "target_total_price_eur": price,
+                            })
                     else:
                         result["availability_search_result"] = {"skipped":"Search guard: dates or ages did not match profile", "date_fields":date_fields, "age_values":age_values}
                 except Exception as guest_exc:
@@ -545,7 +572,6 @@ def inspect_page(browser, source, arrival_date=None):
 
 def inspect_locale_markets(browser):
     """Probe Campsited language-market routes using one identical 14-night stay."""
-    import re
     from urllib.parse import urlencode
     base_path = "/campsites-croatia/istria/santa-marina-boutique-camping"
     arrival, departure = "2027-08-12", PROFILE["departure"]
@@ -761,6 +787,10 @@ def main():
         "european_market_comparison": "NOT_VERIFIED",
         "alerts": "NOT_CONFIGURED",
     }
+    offers = [o for o in observations if o.get("target_stay_status") == "AVAILABLE_FOR_SELECTED_DATES"]
+    if offers:
+        state["availability"] = "AVAILABLE_FOR_SOME_DATES"
+        state["prices"] = "VERIFIED_FOR_SOME_DATES"
     state["alerts"] = send_apps_script_alerts(previous_state, state)
     Path("state.json").write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(state, indent=2, ensure_ascii=False))

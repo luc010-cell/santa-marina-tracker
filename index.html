@@ -20,6 +20,7 @@ const statusLabel = s => ({
  'SOURCE_ERROR':'Websitecontrole mislukt',
  'ACCOMMODATION_LABEL_NOT_FOUND':'Accommodatienaam niet aangetroffen in de opgehaalde pagina',
  'FULLY_BOOKED_FOR_SELECTED_DATES':'PiNCAMP meldt deze exacte verblijfsperiode als volgeboekt',
+ 'AVAILABLE_FOR_SELECTED_DATES':'Beschikbaar voor deze data',
  'ARRIVAL_DATE_NOT_AVAILABLE_IN_CALENDAR':'Aankomstdatum niet selecteerbaar; beschikbaarheid niet bevestigd',
  'PRICE_OR_BOOKING_OPTION_VISIBLE_REQUIRES_CARD_MATCH':'Boekingsoptie zichtbaar; kamertype/prijs nog controleren'
 }[s] || s || 'Geen specifieke status teruggegeven');
@@ -28,7 +29,7 @@ fetch('./state.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 
  const observations=d.observations||[];
  const pincamp=observations.filter(s=>s.source==='PiNCAMP / ADAC'&&s.arrival_date);
  const status=$('status');
- status.textContent=d.availability==='UNAVAILABLE_FOR_ALL_CANDIDATE_DATES'?'Alle gecontroleerde verblijfsperiodes volgeboekt':d.availability==='PARTIALLY_UNAVAILABLE'?'Sommige verblijfsperiodes volgeboekt; overige niet bevestigd':'Beschikbaarheid niet bevestigd';
+ status.textContent=d.availability==='AVAILABLE_FOR_SOME_DATES'?'Premium Family beschikbaar gevonden':d.availability==='UNAVAILABLE_FOR_ALL_CANDIDATE_DATES'?'Alle gecontroleerde verblijfsperiodes volgeboekt':d.availability==='PARTIALLY_UNAVAILABLE'?'Sommige verblijfsperiodes volgeboekt; overige niet bevestigd':'Beschikbaarheid niet bevestigd';
  status.className='status'+(d.availability==='UNAVAILABLE_FOR_ALL_CANDIDATE_DATES'||d.availability==='PARTIALLY_UNAVAILABLE'?' red':'');
  $('checked').textContent='Laatste controle: '+(d.checked_at?new Date(d.checked_at).toLocaleString('nl-NL')+' (Nederlandse tijd)':'tijdstip ontbreekt')+' · '+observations.length+' broncontroles geregistreerd.';
  $('availability').textContent='Beschikbaarheid: '+(d.availability||'NOT_VERIFIED')+'. Prijzen: '+(d.prices||'NOT_VERIFIED')+'. Europese prijsvergelijking: '+(d.european_market_comparison||'NOT_VERIFIED')+'.';
